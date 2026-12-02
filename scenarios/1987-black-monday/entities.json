@@ -1,0 +1,115 @@
+[
+  {
+    "id": "TUDOR_MACRO_87",
+    "name": "Macro Futures & Options Fund (Paul Tudor Jones Path)",
+    "roleType": "HEDGE_FUND",
+    "playable": true,
+    "playableDescription": "以 $15M 资本在 1987 年 10 月捕捉程序化闪崩与国债避险暴涨的宏观基金。",
+    "initialCash": 15000000,
+    "custodyEntityId": "CME_CLEARING_BANKS",
+    "rehypothecationRatio": 0.15,
+    "illiquidAssets": 0,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 0,
+    "policyReserves": 0,
+    "initialHoldings": [],
+    "obligations": [],
+    "marginPolicy": {
+      "initialMarginRatio": 0.2,
+      "maintenanceMarginRatio": 0.12,
+      "marginCallGraceTicks": 1
+    },
+    "minCapitalRatio": 0.05,
+    "minLiquidityCoverage": 0.15,
+    "systemicWeight": 0.05,
+    "allowedCommandGroups": [
+      "MARKET",
+      "SANDBOX"
+    ]
+  },
+  {
+    "id": "NYSE_SPECIALIST_POOL",
+    "name": "NYSE Floor Specialists & Market Makers",
+    "roleType": "INVESTMENT_BANK",
+    "playable": true,
+    "playableDescription": "承担市场最后接盘义务的纽交所专家席位，在 6 亿股程序化砸盘中面临瞬间穿仓风险。",
+    "initialCash": 420000000,
+    "illiquidAssets": 1100000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 450000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "SPX_87",
+        "quantity": 3500000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "CME_CLEARING_BANKS",
+        "amount": 950000000,
+        "fundingType": "CALL_MONEY",
+        "maturityDays": 1
+      }
+    ],
+    "minCapitalRatio": 0.04,
+    "minLiquidityCoverage": 0.18,
+    "systemicWeight": 0.85,
+    "allowedCommandGroups": [
+      "MARKET",
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "CME_CLEARING_BANKS",
+    "name": "Chicago & NY Clearing Banks (Continental / Bankers Trust)",
+    "roleType": "COMMERCIAL_BANK",
+    "playable": false,
+    "initialCash": 18000000000,
+    "illiquidAssets": 85000000000,
+    "demandDeposits": 72000000000,
+    "insuredDepositRatio": 0.65,
+    "longTermDebt": 16000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "UST_10Y_87",
+        "quantity": 80000000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [],
+    "minCapitalRatio": 0.05,
+    "minLiquidityCoverage": 0.22,
+    "systemicWeight": 0.9,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "FED_GREENSPAN_87",
+    "name": "Federal Reserve (Alan Greenspan)",
+    "roleType": "CENTRAL_BANK",
+    "playable": true,
+    "playableDescription": "新任美联储主席格林斯潘：在 10 月 19–20 日清算体系濒临瘫痪之际，果断向清算银行注入无限流动性以阻止 1929 重演！",
+    "initialCash": 250000000000,
+    "illiquidAssets": 400000000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 1.0,
+    "longTermDebt": 0,
+    "policyReserves": 500000000000,
+    "initialHoldings": [],
+    "obligations": [],
+    "minCapitalRatio": 0.0,
+    "minLiquidityCoverage": 0.0,
+    "systemicWeight": 1.0,
+    "allowedCommandGroups": [
+      "POLICY",
+      "INSTITUTION",
+      "SANDBOX"
+    ]
+  }
+]

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "QUANTUM_MACRO_FUND",
+    "name": "Global Macro Currency Fund (Soros Quantum Path)",
+    "roleType": "HEDGE_FUND",
+    "playable": true,
+    "playableDescription": "管理 $4B 宏观基金：做多 USD/THB（做空泰铢）攻击固定汇率锚，消耗泰国央行外汇储备并捕捉亚洲跨市场传染。",
+    "initialCash": 4000000000,
+    "illiquidAssets": 0,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 0,
+    "policyReserves": 0,
+    "initialHoldings": [],
+    "obligations": [],
+    "marginPolicy": {
+      "initialMarginRatio": 0.15,
+      "maintenanceMarginRatio": 0.08,
+      "marginCallGraceTicks": 2
+    },
+    "minCapitalRatio": 0.05,
+    "minLiquidityCoverage": 0.15,
+    "systemicWeight": 0.35,
+    "allowedCommandGroups": [
+      "MARKET",
+      "SANDBOX"
+    ]
+  },
+  {
+    "id": "BANK_OF_THAILAND",
+    "name": "Bank of Thailand ($33B FX Reserves)",
+    "roleType": "CENTRAL_BANK",
+    "playable": true,
+    "playableDescription": "泰国央行：手握 $330 亿外汇储备与利率大棒，抉择消耗储备死守 25.5 固定汇率，还是提前有序脱钩并向 IMF 求援。",
+    "initialCash": 10000000000,
+    "illiquidAssets": 5000000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 1.0,
+    "longTermDebt": 0,
+    "policyReserves": 33000000000,
+    "initialHoldings": [],
+    "obligations": [],
+    "minCapitalRatio": 0.0,
+    "minLiquidityCoverage": 0.0,
+    "systemicWeight": 1.0,
+    "allowedCommandGroups": [
+      "POLICY",
+      "INSTITUTION",
+      "SANDBOX"
+    ]
+  },
+  {
+    "id": "FINANCE_ONE_THAI",
+    "name": "Finance One & 56 Thai Finance Companies",
+    "roleType": "INVESTMENT_BANK",
+    "playable": false,
+    "initialCash": 800000000,
+    "illiquidAssets": 16000000000,
+    "demandDeposits": 11000000000,
+    "insuredDepositRatio": 0.15,
+    "longTermDebt": 5000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "SET_THAI",
+        "quantity": 1800000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "KOREAN_MERCHANT_BANKS",
+        "amount": 2200000000,
+        "fundingType": "INTERBANK",
+        "maturityDays": 7
+      }
+    ],
+    "minCapitalRatio": 0.04,
+    "minLiquidityCoverage": 0.2,
+    "systemicWeight": 0.78,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "KOREAN_MERCHANT_BANKS",
+    "name": "Korean Merchant Banks & Chaebol Lenders",
+    "roleType": "COMMERCIAL_BANK",
+    "playable": false,
+    "initialCash": 4500000000,
+    "illiquidAssets": 62000000000,
+    "demandDeposits": 44000000000,
+    "insuredDepositRatio": 0.35,
+    "longTermDebt": 19000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "THAI_USD_BOND",
+        "quantity": 25000000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "IMF_RESCUE_POOL",
+        "amount": 8000000000,
+        "fundingType": "INTERBANK",
+        "maturityDays": 30
+      }
+    ],
+    "minCapitalRatio": 0.04,
+    "minLiquidityCoverage": 0.18,
+    "systemicWeight": 0.85,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "IMF_RESCUE_POOL",
+    "name": "IMF & International Creditor Syndicate",
+    "roleType": "TREASURY",
+    "playable": false,
+    "initialCash": 120000000000,
+    "illiquidAssets": 100000000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 1.0,
+    "longTermDebt": 0,
+    "policyReserves": 120000000000,
+    "initialHoldings": [],
+    "obligations": [],
+    "minCapitalRatio": 0.0,
+    "minLiquidityCoverage": 0.0,
+    "systemicWeight": 0.9,
+    "allowedCommandGroups": [
+      "POLICY"
+    ]
+  }
+]

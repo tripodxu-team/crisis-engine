@@ -1,0 +1,21 @@
+[
+  {
+    "id": "NYSE_CME_1987",
+    "venueType": "CLOB",
+    "name": "NYSE / CME Index Futures Electronic & Floor CLOB (No Circuit Breakers)",
+    "currency": "USD",
+    "settlementDays": 5,
+    "commissionBps": 6,
+    "baseSpreadBps": 14,
+    "tempImpactEta": 0.24,
+    "permImpactGamma": 0.14,
+    "uptickRuleEnabled": true,
+    "shortSaleBanSectors": [],
+    "circuitBreakerLevelsPct": [],
+    "tapeDelay": {
+      "enabled": true,
+      "volumeThreshold": 350000000,
+      "maxDelayMinutes": 65
+    }
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "scenarios": [
+    {
+      "id": "2008-gfc",
+      "name": "2008 全球金融海啸与次贷危机",
+      "shortLabel": "2008 次贷风暴",
+      "eraTheme": "BLOOMBERG_DARK_2008",
+      "period": "2006.06 – 2009.06",
+      "highlight": "30 标的含退市股 · ABX.HE · 5Y CDS · 期权 · Repo 传染"
+    },
+    {
+      "id": "1929-great-depression",
+      "name": "1929 华尔街大崩盘与大萧条",
+      "shortLabel": "1929 大萧条",
+      "eraTheme": "ART_DECO_1929",
+      "period": "1928.01 – 1933.06",
+      "highlight": "15 标的 · 10x Call Money · 150分钟纸带滞后 · 银行挤兑"
+    },
+    {
+      "id": "1987-black-monday",
+      "name": "1987 黑色星期一：程序化组合保险闪崩",
+      "shortLabel": "1987 黑色星期一",
+      "eraTheme": "BLOOMBERG_DARK_2008",
+      "period": "1987.07 – 1988.01",
+      "highlight": "单日 -22.6% · 组合保险正反馈算法 · 格林斯潘流动性宣言"
+    },
+    {
+      "id": "1997-asian-crisis",
+      "name": "1997 亚洲金融风暴：泰铢狙击与汇率传染",
+      "shortLabel": "1997 亚洲风暴",
+      "eraTheme": "QUANT_LAB_NEUTRAL",
+      "period": "1997.01 – 1998.06",
+      "highlight": "FRED 真实泰铢/韩元日线 · 固定汇率锚消耗 · 量子基金 vs 泰国央行"
+    },
+    {
+      "id": "2023-svb-run",
+      "name": "2023 硅谷银行（SVB）48小时挤兑",
+      "shortLabel": "2023 SVB 挤兑",
+      "eraTheme": "QUANT_LAB_NEUTRAL",
+      "period": "2023.01 – 2023.05",
+      "highlight": "HTM 长久期国债浮亏 · 92% 未保险存款极速挤兑 · BTFP"
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+[
+  {
+    "id": "EVT_1929_FED_HIKE",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "纽约联储加息至 6%",
+    "headline": "NY Fed Raises Discount Rate to 6% to Curb Wall Street Speculation",
+    "summary": "美联储为抑制股市投机将贴现率从 5% 上调至 6%，Call Money 利率高企，杠杆泡沫开始承压。",
+    "severity": "WARNING",
+    "triggerDate": "1929-08-09",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SET_POLICY_RATE",
+        "value": 6.0
+      },
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.08
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "fed",
+      "rates"
+    ]
+  },
+  {
+    "id": "EVT_1929_PEAK",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "咆哮二十年代终极顶点",
+    "headline": "DJIA Hits All-Time Record 381.17; Irving Fisher Sees 'Permanently High Plateau'",
+    "summary": "道琼斯工业指数触及 381.17 历史高点，保证金贷款余额突破 85 亿美元。",
+    "severity": "INFO",
+    "triggerDate": "1929-09-03",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "EMIT_HEADLINE",
+        "value": "DJIA touches 381.17 peak"
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "milestone",
+      "bubble"
+    ]
+  },
+  {
+    "id": "EVT_1929_BLACK_THURSDAY",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "黑色星期四与银行家托盘",
+    "headline": "BLACK THURSDAY: 12.89M Shares Traded; Richard Whitney Bids 205 for U.S. Steel!",
+    "summary": "开盘恐慌抛售引发连环追保，摩根财团紧急集结五大银行家于 13:30 派理查德·惠特尼入场高价托盘。",
+    "severity": "CRITICAL",
+    "triggerDate": "1929-10-24",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.35
+      },
+      {
+        "type": "SET_TAPE_DELAY",
+        "targetId": "NYSE_1929",
+        "value": 95
+      }
+    ],
+    "choices": [
+      {
+        "id": "CH_WHITNEY_POOL",
+        "label": "动用 $2.4 亿银行家基金强力托盘蓝筹",
+        "description": "短线稳住恐慌，但将自身资产负债表直接暴露于后续抛压。",
+        "requiredRoleTypes": [
+          "SYNDICATE",
+          "COMMERCIAL_BANK"
+        ],
+        "effects": [
+          {
+            "type": "SHOCK_PANIC",
+            "value": -0.18
+          },
+          {
+            "type": "SHOCK_PRICE_PCT",
+            "targetId": "X_STEEL",
+            "value": 0.08
+          }
+        ]
+      },
+      {
+        "id": "CH_HOLD_CASH",
+        "label": "拒绝托盘，保留现金等待强制出清",
+        "description": "保护自身流动性，但全市场立即坠入无买盘深渊。",
+        "requiredRoleTypes": [
+          "SYNDICATE",
+          "COMMERCIAL_BANK"
+        ],
+        "effects": [
+          {
+            "type": "SHOCK_PANIC",
+            "value": 0.2
+          },
+          {
+            "type": "SHOCK_PRICE_PCT",
+            "targetId": "DJIA",
+            "value": -0.07
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "crash",
+      "liquidity"
+    ]
+  },
+  {
+    "id": "EVT_1929_BLACK_TUESDAY",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "黑色星期二：1641 万股踩踏",
+    "headline": "BLACK TUESDAY: Record 16.41M Shares Dump; Ticker Tape Lags Over 2.5 Hours!",
+    "summary": "保证金强平彻底失控，纸带延迟超过 150 分钟，道指两日累计暴跌近 25%，经纪商紧急上调维持保证金。",
+    "severity": "SYSTEMIC",
+    "triggerDate": "1929-10-29",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.45
+      },
+      {
+        "type": "SET_TAPE_DELAY",
+        "targetId": "NYSE_1929",
+        "value": 150
+      },
+      {
+        "type": "SET_MARGIN_POLICY",
+        "value": 0.25
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "crash",
+      "margin-call"
+    ]
+  },
+  {
+    "id": "EVT_1930_SMOOT_HAWLEY",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "斯穆特-霍利关税法案签署",
+    "headline": "President Hoover Signs Smoot-Hawley Tariff Act Amid Global Retaliation Warnings",
+    "summary": "美国大幅提高 20,000 余种商品进口关税，引发全球贸易报复与农产品价格雪崩。",
+    "severity": "WARNING",
+    "triggerDate": "1930-06-17",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.14
+      },
+      {
+        "type": "SHOCK_PRICE_PCT",
+        "targetId": "WHEAT_29",
+        "value": -0.08
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "macro",
+      "trade"
+    ]
+  },
+  {
+    "id": "EVT_1930_BOUS_COLLAPSE",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "美国银行（Bank of United States）倒闭",
+    "headline": "Bank of United States Closes Doors; Largest Bank Failure in U.S. History Sparks Runs",
+    "summary": "纽约清算所拒绝联合救助，拥有 40 万储户的 Bank of United States 停业，引爆全国第一轮恶性银行挤兑潮。",
+    "severity": "SYSTEMIC",
+    "triggerDate": "1930-12-11",
+    "predicates": [
+      {
+        "target": "ENTITY_LCR",
+        "refId": "BANK_OF_US",
+        "op": "LT",
+        "value": 0.5
+      }
+    ],
+    "counterfactualFallbackRuleId": "EVT_1930_BOUS_SAVED_CF",
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "ENTITY_DEFAULT",
+        "targetId": "BANK_OF_US"
+      },
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.35
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "bank-run",
+      "contagion",
+      "branching"
+    ]
+  },
+  {
+    "id": "EVT_1930_BOUS_SAVED_CF",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "【历史分叉】美国银行获紧急流动性救助",
+    "headline": "COUNTERFACTUAL: Emergency Rescue Stabilizes Bank of United States; Panic Contained",
+    "summary": "由于玩家提前注资或央行流动性托底，Bank of United States 挺过挤兑窗口，储户恐慌显著缓解！",
+    "severity": "INFO",
+    "triggerDate": "1930-12-11",
+    "predicates": [
+      {
+        "target": "ENTITY_LCR",
+        "refId": "BANK_OF_US",
+        "op": "GTE",
+        "value": 0.5
+      }
+    ],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": -0.22
+      },
+      {
+        "type": "SHOCK_PRICE_PCT",
+        "targetId": "NCB",
+        "value": 0.12
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "counterfactual",
+      "rescue"
+    ]
+  },
+  {
+    "id": "EVT_1931_UK_OFF_GOLD",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "英国放弃金本位，美联储逆势加息",
+    "headline": "Britain Abandons Gold Standard; Pound Plunges, Gold Outflows Force Fed Tightening",
+    "summary": "英镑骤然贬值，国际资本抢兑美国黄金；美联储在深度萧条中被迫大幅上调贴现率保卫金本位。",
+    "severity": "SYSTEMIC",
+    "triggerDate": "1931-09-21",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.3
+      },
+      {
+        "type": "SET_POLICY_RATE",
+        "value": 3.5
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "gold-standard",
+      "fx"
+    ]
+  },
+  {
+    "id": "EVT_1933_BANK_HOLIDAY",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "罗斯福宣布全国银行假日与紧急银行法案",
+    "headline": "FDR Declares National Bank Holiday; Emergency Banking Act Restores Depositor Trust",
+    "summary": "全美银行暂停营业审查重组，政府承诺担保健康银行并准备脱离金本位，股市复牌创下单日 +15.3% 历史涨幅。",
+    "severity": "CRITICAL",
+    "triggerDate": "1933-03-15",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": -0.45
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "policy",
+      "recovery"
+    ]
+  },
+  {
+    "id": "ENDO_1929_ANY_BANK_RUN",
+    "ruleKind": "ENDOGENOUS_TRIGGER",
+    "title": "【内生触发】主要商业银行爆发挤兑",
+    "headline": "SYSTEMIC ALERT: Severe Liquidity Coverage Breach Triggers Depositor Run!",
+    "summary": "某系统重要性银行流动性覆盖率跌破警戒线，无保险储户在柜台前排起长队。",
+    "severity": "SYSTEMIC",
+    "predicates": [
+      {
+        "target": "ENTITY_LCR",
+        "refId": "NATIONAL_CITY_BANK",
+        "op": "LT",
+        "value": 0.18
+      }
+    ],
+    "once": false,
+    "cooldownDays": 20,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.25
+      },
+      {
+        "type": "SET_HAIRCUT_MULTIPLIER",
+        "value": 1.4
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "endogenous",
+      "bank-run"
+    ]
+  },
+  {
+    "id": "ENDO_1929_EXTREME_PANIC_MARGIN",
+    "ruleKind": "ENDOGENOUS_TRIGGER",
+    "title": "【内生触发】经纪商联合上调保证金线",
+    "headline": "BROKERS TIGHTEN MARGIN: Systemic Panic Forces Emergency Collateral Calls",
+    "summary": "市场恐慌指数飙升至临界点，华尔街经纪商恐慌性回收 Call Loan 并强制平仓客户账户。",
+    "severity": "CRITICAL",
+    "predicates": [
+      {
+        "target": "SYSTEM_PANIC",
+        "refId": "SYSTEM",
+        "op": "GTE",
+        "value": 0.72
+      }
+    ],
+    "once": false,
+    "cooldownDays": 25,
+    "effects": [
+      {
+        "type": "SET_MARGIN_POLICY",
+        "value": 0.3
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "endogenous",
+      "margin"
+    ]
+  }
+]

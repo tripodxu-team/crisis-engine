@@ -1,0 +1,60 @@
+[
+  {
+    "id": "ABM_PORTFOLIO_INSURANCE_87",
+    "name": "Institutional Portfolio Insurance Algorithms ($60B)",
+    "kind": "PORTFOLIO_INSURER",
+    "targetInstrumentIds": [
+      "DJIA_87",
+      "SPX_87",
+      "IBM_87"
+    ],
+    "cohortCapital": 60000000000,
+    "params": {
+      "riskAversion": 0.5,
+      "leverageTarget": 4.0,
+      "momentumLookback": 3,
+      "panicSensitivity": 2.6,
+      "runThreshold": 0.22,
+      "rebalanceSpeed": 0.95
+    }
+  },
+  {
+    "id": "ABM_NYSE_SPEC_87",
+    "name": "NYSE Floor Specialists",
+    "kind": "MARKET_MAKER",
+    "entityId": "NYSE_SPECIALIST_POOL",
+    "targetInstrumentIds": [
+      "DJIA_87",
+      "SPX_87",
+      "IBM_87"
+    ],
+    "cohortCapital": 1500000000,
+    "params": {
+      "riskAversion": 1.6,
+      "leverageTarget": 3.0,
+      "momentumLookback": 5,
+      "panicSensitivity": 1.9,
+      "runThreshold": 0.5,
+      "rebalanceSpeed": 0.5
+    }
+  },
+  {
+    "id": "ABM_VALUE_BUYERS_87",
+    "name": "Corporate Buyback & Value Funds",
+    "kind": "VALUE_ARBITRAGEUR",
+    "targetInstrumentIds": [
+      "DJIA_87",
+      "SPX_87",
+      "IBM_87"
+    ],
+    "cohortCapital": 25000000000,
+    "params": {
+      "riskAversion": 1.2,
+      "leverageTarget": 1.5,
+      "momentumLookback": 20,
+      "panicSensitivity": 0.7,
+      "runThreshold": 0.7,
+      "rebalanceSpeed": 0.35
+    }
+  }
+]

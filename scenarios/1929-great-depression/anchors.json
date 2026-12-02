@@ -1,0 +1,102 @@
+[
+  {
+    "id": "A29_PEAK",
+    "description": "1929 DJIA All-Time Pre-Crash Peak",
+    "date": "1929-09-03",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "DJIA",
+    "expectedValue": 381.17,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P Dow Jones Indices Historical Archive"
+  },
+  {
+    "id": "A29_BLACK_MON",
+    "description": "Black Monday DJIA Close",
+    "date": "1929-10-28",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "DJIA",
+    "expectedValue": 260.64,
+    "tolerancePct": 0.002,
+    "sourceCitation": "NYSE / S&P DJI Archive"
+  },
+  {
+    "id": "A29_BLACK_TUE",
+    "description": "Black Tuesday DJIA Close",
+    "date": "1929-10-29",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "DJIA",
+    "expectedValue": 230.07,
+    "tolerancePct": 0.002,
+    "sourceCitation": "NYSE / S&P DJI Archive"
+  },
+  {
+    "id": "A29_BLACK_TUE_VOL",
+    "description": "Black Tuesday Record Volume (16.41M shares)",
+    "date": "1929-10-29",
+    "seriesKind": "INSTRUMENT_VOLUME",
+    "refId": "DJIA",
+    "expectedValue": 16410030,
+    "tolerancePct": 0.01,
+    "sourceCitation": "NYSE Daily Volume Record"
+  },
+  {
+    "id": "A29_NOV_LOW",
+    "description": "1929 Crash Interim Trough",
+    "date": "1929-11-13",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "DJIA",
+    "expectedValue": 198.69,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P DJI Archive"
+  },
+  {
+    "id": "A29_BOUNCE_30",
+    "description": "1930 Dead-Cat Bounce Peak",
+    "date": "1930-04-17",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "DJIA",
+    "expectedValue": 294.07,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P DJI Archive"
+  },
+  {
+    "id": "A29_TROUGH_32",
+    "description": "Ultimate Great Depression Trough (-89.2%)",
+    "date": "1932-07-08",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "DJIA",
+    "expectedValue": 41.22,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P DJI Archive"
+  },
+  {
+    "id": "A29_CALL_RATE_PEAK",
+    "description": "Summer 1929 Elevated Call Money Rate (NBER)",
+    "date": "1929-07-01",
+    "seriesKind": "MACRO",
+    "refId": "CALL_MONEY_RATE",
+    "expectedValue": 9.23,
+    "tolerancePct": 0.08,
+    "sourceCitation": "FRED M13001USM156NNBR"
+  },
+  {
+    "id": "A29_FED_HIKE",
+    "description": "NY Fed Discount Rate at 6% (Sep 1929)",
+    "date": "1929-09-03",
+    "seriesKind": "MACRO",
+    "refId": "POLICY_RATE",
+    "expectedValue": 6.0,
+    "tolerancePct": 0.02,
+    "sourceCitation": "FRED M13009USM156NNBR"
+  },
+  {
+    "id": "A29_UNEMP_33",
+    "description": "Depression Unemployment Peak (~25%)",
+    "date": "1933-03-15",
+    "seriesKind": "MACRO",
+    "refId": "UNEMPLOYMENT",
+    "expectedValue": 25.0,
+    "tolerancePct": 0.12,
+    "sourceCitation": "FRED M0892AUSM156SNBR"
+  }
+]

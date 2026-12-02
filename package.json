@@ -1,0 +1,26 @@
+{
+  "name": "crisis-engine-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Universal Financial Market & Crisis Simulation Engine (1929, 2008, and extensible scenarios)",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev": "pnpm --filter @crisis/web-app dev",
+    "data:build": "python data-pipeline/build_all.py",
+    "data:validate": "python data-pipeline/validate_anchors.py",
+    "cf:build": "pnpm build",
+    "cf:preview": "pnpm build && wrangler dev",
+    "cf:dry-run": "pnpm build && wrangler deploy --dry-run",
+    "cf:deploy": "pnpm build && wrangler deploy"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

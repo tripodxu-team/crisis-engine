@@ -1,0 +1,31 @@
+{
+  "defaultCouplingAlpha": 0.85,
+  "tempImpactHalfLifeDays": 3.5,
+  "contagionEquityBeta": 0.52,
+  "contagionSpreadBpsBeta": 320,
+  "panicExcitationAlpha": 0.4,
+  "panicDecayRate": 0.06,
+  "maxLogPriceDeviation": 2.5,
+  "macroModules": [
+    {
+      "moduleType": "FISHER_DEBT_DEFLATION",
+      "enabled": true,
+      "params": {
+        "deflationEquityElasticity": 1.4,
+        "rateTighteningDrag": 0.35,
+        "bankFailureMultiplier": 0.85,
+        "goldConstraintWeight": 0.6
+      }
+    },
+    {
+      "moduleType": "TAYLOR_MONETARY_RULE",
+      "enabled": true,
+      "params": {
+        "neutralRate": 3.5,
+        "inflationTarget": 1.5,
+        "piWeight": 1.2,
+        "gapWeight": 0.4
+      }
+    }
+  ]
+}

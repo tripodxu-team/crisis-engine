@@ -1,0 +1,122 @@
+[
+  {
+    "id": "EVT_97_BAHT_FLOAT",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "1997.07.02 泰国被迫放弃泰铢固定汇率！",
+    "headline": "THAILAND FLOATS THE BAHT: FX Reserves Exhausted; Currency Plunges 18% on Day One",
+    "summary": "泰国央行在远期市场耗尽几乎全部净外汇储备，被迫宣布放弃长达 13 年的美元盯住制度，亚洲多米诺骨牌正式倒下。",
+    "severity": "SYSTEMIC",
+    "triggerDate": "1997-07-02",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "BREAK_FX_PEG",
+        "targetId": "BKK_FX_PEG_WINDOW"
+      },
+      {
+        "type": "ENTITY_DEFAULT",
+        "targetId": "FINANCE_ONE_THAI"
+      },
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.42
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "fx-peg",
+      "asia",
+      "devaluation"
+    ]
+  },
+  {
+    "id": "EVT_97_HK_PEG_DEFENSE",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "香港金管局隔夜拆息飙升至 280% 击退港币空头",
+    "headline": "HKMA Defends HKD Peg with 280% Overnight Interbank Rates; Hang Seng Plunges 10.4%",
+    "summary": "投机资本转战香港，金管局拒绝退让并大幅拉高利率惩罚空头，恒指剧烈震荡但成功守住联系汇率。",
+    "severity": "CRITICAL",
+    "triggerDate": "1997-10-23",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.25
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "hk",
+      "fx-defense"
+    ]
+  },
+  {
+    "id": "EVT_97_KOREA_IMF",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "韩国向 IMF 申请史无前例 $580 亿紧急救助",
+    "headline": "SOUTH KOREA SEEKS $58B IMF RESCUE: Won Crashes Past 1,700/USD Amid Merchant Bank Freeze",
+    "summary": "亚洲传染波及 OECD 成员国韩国，短债滚续中断引发韩元腰斩与财阀连锁违约。",
+    "severity": "SYSTEMIC",
+    "triggerDate": "1997-12-03",
+    "predicates": [
+      {
+        "target": "ENTITY_LCR",
+        "refId": "KOREAN_MERCHANT_BANKS",
+        "op": "LT",
+        "value": 0.5
+      }
+    ],
+    "counterfactualFallbackRuleId": "EVT_97_KOREA_CONTAINED_CF",
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "ENTITY_DEFAULT",
+        "targetId": "KOREAN_MERCHANT_BANKS"
+      },
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.35
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "korea",
+      "imf",
+      "branching"
+    ]
+  },
+  {
+    "id": "EVT_97_KOREA_CONTAINED_CF",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "【历史分叉】韩国商银提前获跨国流动性互换稳住短债",
+    "headline": "COUNTERFACTUAL: Pre-emptive USD Swap Lines Stabilize Korean Merchant Banks",
+    "summary": "充足美元流动性及时注入，避免了韩元恐慌性失控与财阀大面积破产。",
+    "severity": "INFO",
+    "triggerDate": "1997-12-03",
+    "predicates": [
+      {
+        "target": "ENTITY_LCR",
+        "refId": "KOREAN_MERCHANT_BANKS",
+        "op": "GTE",
+        "value": 0.5
+      }
+    ],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": -0.2
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "counterfactual"
+    ]
+  }
+]

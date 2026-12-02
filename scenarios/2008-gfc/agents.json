@@ -1,0 +1,127 @@
+[
+  {
+    "id": "ABM_QUANT_MOMENTUM_08",
+    "name": "Global Equity & Quant Funds",
+    "kind": "MOMENTUM_SPECULATOR",
+    "targetInstrumentIds": [
+      "SPX",
+      "NDX",
+      "AAPL",
+      "GS",
+      "C",
+      "WTI_OIL"
+    ],
+    "cohortCapital": 180000000000,
+    "params": {
+      "riskAversion": 0.8,
+      "leverageTarget": 4.5,
+      "momentumLookback": 20,
+      "panicSensitivity": 1.5,
+      "runThreshold": 0.45,
+      "rebalanceSpeed": 0.4
+    }
+  },
+  {
+    "id": "ABM_WALL_ST_DEALERS",
+    "name": "Primary OTC Credit & Equity Market Makers",
+    "kind": "MARKET_MAKER",
+    "entityId": "GOLDMAN_SACHS",
+    "targetInstrumentIds": [
+      "SPX",
+      "LEH",
+      "AIG",
+      "MS",
+      "ABX_06_2_BBB_MINUS",
+      "CDS_LEH_5Y",
+      "CDS_AIG_5Y"
+    ],
+    "cohortCapital": 90000000000,
+    "params": {
+      "riskAversion": 1.6,
+      "leverageTarget": 6.0,
+      "momentumLookback": 5,
+      "panicSensitivity": 1.7,
+      "runThreshold": 0.6,
+      "rebalanceSpeed": 0.55
+    }
+  },
+  {
+    "id": "ABM_SHORT_SELLERS_08",
+    "name": "Distressed Credit & Short-Bias Hedge Funds",
+    "kind": "BEAR_RAIDER",
+    "targetInstrumentIds": [
+      "LEH",
+      "BSC",
+      "WM",
+      "AIG",
+      "ABX_06_2_BBB_MINUS",
+      "LEN"
+    ],
+    "cohortCapital": 65000000000,
+    "params": {
+      "riskAversion": 0.55,
+      "leverageTarget": 5.0,
+      "momentumLookback": 12,
+      "panicSensitivity": 0.9,
+      "runThreshold": 0.35,
+      "rebalanceSpeed": 0.5
+    }
+  },
+  {
+    "id": "ABM_MMF_INST_RUN",
+    "name": "Institutional Money Market & Repo Lenders",
+    "kind": "DEPOSITOR_COHORT",
+    "targetInstrumentIds": [
+      "MMF_RESERVE",
+      "LEH",
+      "MS"
+    ],
+    "cohortCapital": 3200000000000,
+    "params": {
+      "riskAversion": 3.0,
+      "leverageTarget": 1.0,
+      "momentumLookback": 5,
+      "panicSensitivity": 2.4,
+      "runThreshold": 0.4,
+      "rebalanceSpeed": 0.65
+    }
+  },
+  {
+    "id": "ABM_SUBPRIME_BORROWERS",
+    "name": "US Subprime ARM Mortgage Borrowers",
+    "kind": "BORROWER_COHORT",
+    "targetInstrumentIds": [
+      "ABX_06_2_BBB_MINUS",
+      "ABX_06_2_AAA",
+      "LEN"
+    ],
+    "cohortCapital": 1300000000000,
+    "params": {
+      "riskAversion": 1.0,
+      "leverageTarget": 8.0,
+      "momentumLookback": 60,
+      "panicSensitivity": 0.7,
+      "runThreshold": 0.5,
+      "rebalanceSpeed": 0.15
+    }
+  },
+  {
+    "id": "ABM_FED_BERNANKE",
+    "name": "Federal Reserve Crisis Policy Engine",
+    "kind": "CENTRAL_BANK_POLICY",
+    "entityId": "FED_TREASURY_08",
+    "targetInstrumentIds": [
+      "UST_10Y_BOND",
+      "UST_3M_BILL"
+    ],
+    "cohortCapital": 0,
+    "params": {
+      "riskAversion": 1.5,
+      "leverageTarget": 1.0,
+      "momentumLookback": 15,
+      "panicSensitivity": 1.2,
+      "runThreshold": 0.55,
+      "rebalanceSpeed": 0.3
+    }
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "EVT_23_SVB_FAILURE",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "硅谷银行 48 小时挤兑与 FDIC 接管",
+    "headline": "SVB COLLAPSES: $42B Digital Bank Run Forces California Regulators & FDIC Seizure",
+    "summary": "硅谷银行被迫折价抛售 AFS 债券引发 $18 亿实亏，引发 VC 群体社交媒体同步挤兑，48 小时即告停业。",
+    "severity": "SYSTEMIC",
+    "triggerDate": "2023-03-10",
+    "predicates": [
+      {
+        "target": "ENTITY_LCR",
+        "refId": "SVB_BANK",
+        "op": "LT",
+        "value": 0.45
+      }
+    ],
+    "counterfactualFallbackRuleId": "EVT_23_SVB_SAVED_CF",
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "ENTITY_DEFAULT",
+        "targetId": "SVB_BANK"
+      },
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.45
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "bank-run",
+      "duration",
+      "branching"
+    ]
+  },
+  {
+    "id": "EVT_23_SVB_SAVED_CF",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "【历史分叉】提前启用 BTFP 与存款担保阻断挤兑！",
+    "headline": "COUNTERFACTUAL: Early Par-Value Liquidity Window & Deposit Backstop Halts SVB Run",
+    "summary": "由于监管层提前推出面值抵押工具与存款兜底，科创储户停止提现潮，区域银行板块免遭连环踩踏。",
+    "severity": "INFO",
+    "triggerDate": "2023-03-10",
+    "predicates": [
+      {
+        "target": "ENTITY_LCR",
+        "refId": "SVB_BANK",
+        "op": "GTE",
+        "value": 0.45
+      }
+    ],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": -0.25
+      },
+      {
+        "type": "SHOCK_PRICE_PCT",
+        "targetId": "KRE_REGIONAL",
+        "value": 0.1
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "counterfactual",
+      "btfp"
+    ]
+  },
+  {
+    "id": "EVT_23_FRC_SEIZURE",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "第一共和银行（First Republic）被接管并售予摩根大通",
+    "headline": "First Republic Bank Seized by FDIC; JPMorgan Acquires Majority of Assets",
+    "summary": "尽管获得大行 300 亿美元临时存款，高净值未保险存款持续流失最终导致第一共和银行倒闭。",
+    "severity": "CRITICAL",
+    "triggerDate": "2023-05-01",
+    "predicates": [
+      {
+        "target": "ENTITY_STATUS",
+        "refId": "SVB_BANK",
+        "op": "EQ",
+        "value": "DEFAULTED"
+      }
+    ],
+    "counterfactualFallbackRuleId": "EVT_23_FRC_STABLE_CF",
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "ENTITY_DEFAULT",
+        "targetId": "FIRST_REPUBLIC"
+      },
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.2
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "contagion",
+      "branching"
+    ]
+  },
+  {
+    "id": "EVT_23_FRC_STABLE_CF",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "【历史分叉】第一共和银行躲过区域挤兑传染",
+    "headline": "COUNTERFACTUAL: Contained SVB Liquidity Leaves First Republic Solvent",
+    "summary": "硅谷银行未爆发失控倒闭，高净值存款未大规模撤离第一共和银行。",
+    "severity": "INFO",
+    "triggerDate": "2023-05-01",
+    "predicates": [
+      {
+        "target": "ENTITY_STATUS",
+        "refId": "SVB_BANK",
+        "op": "NEQ",
+        "value": "DEFAULTED"
+      }
+    ],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": -0.1
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "counterfactual"
+    ]
+  }
+]

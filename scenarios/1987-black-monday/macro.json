@@ -1,0 +1,28 @@
+{
+  "defaultCouplingAlpha": 0.8,
+  "tempImpactHalfLifeDays": 2.0,
+  "contagionEquityBeta": 0.55,
+  "contagionSpreadBpsBeta": 260,
+  "panicExcitationAlpha": 0.55,
+  "panicDecayRate": 0.12,
+  "maxLogPriceDeviation": 2.5,
+  "macroModules": [
+    {
+      "moduleType": "DURATION_RATE_SENSITIVITY",
+      "enabled": true,
+      "params": {
+        "durationEquityBeta": 1.1
+      }
+    },
+    {
+      "moduleType": "TAYLOR_MONETARY_RULE",
+      "enabled": true,
+      "params": {
+        "neutralRate": 6.0,
+        "inflationTarget": 3.0,
+        "piWeight": 1.4,
+        "gapWeight": 0.5
+      }
+    }
+  ]
+}

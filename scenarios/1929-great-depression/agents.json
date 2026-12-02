@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ABM_RETAIL_MARGIN_29",
+    "name": "1929 Leveraged Retail Speculators",
+    "kind": "MOMENTUM_SPECULATOR",
+    "targetInstrumentIds": [
+      "DJIA",
+      "RCA",
+      "GM",
+      "GSTC"
+    ],
+    "cohortCapital": 900000000,
+    "params": {
+      "riskAversion": 0.35,
+      "leverageTarget": 9.0,
+      "momentumLookback": 15,
+      "panicSensitivity": 1.85,
+      "runThreshold": 0.38,
+      "rebalanceSpeed": 0.45
+    }
+  },
+  {
+    "id": "ABM_NYSE_SPECIALISTS",
+    "name": "NYSE Floor Specialists",
+    "kind": "MARKET_MAKER",
+    "entityId": "JPM_SYNDICATE",
+    "targetInstrumentIds": [
+      "DJIA",
+      "X_STEEL",
+      "RCA",
+      "GM",
+      "GE",
+      "ATT"
+    ],
+    "cohortCapital": 350000000,
+    "params": {
+      "riskAversion": 1.4,
+      "leverageTarget": 3.0,
+      "momentumLookback": 5,
+      "panicSensitivity": 1.2,
+      "runThreshold": 0.65,
+      "rebalanceSpeed": 0.55
+    }
+  },
+  {
+    "id": "ABM_BEAR_RAIDERS_29",
+    "name": "Wall Street Bear Syndicate",
+    "kind": "BEAR_RAIDER",
+    "targetInstrumentIds": [
+      "RCA",
+      "GSTC",
+      "NCB",
+      "BOUS"
+    ],
+    "cohortCapital": 180000000,
+    "params": {
+      "riskAversion": 0.6,
+      "leverageTarget": 5.0,
+      "momentumLookback": 10,
+      "panicSensitivity": 0.8,
+      "runThreshold": 0.3,
+      "rebalanceSpeed": 0.6
+    }
+  },
+  {
+    "id": "ABM_UNINSURED_DEPOSITORS",
+    "name": "Uninsured Commercial Bank Depositors",
+    "kind": "DEPOSITOR_COHORT",
+    "targetInstrumentIds": [
+      "BOUS",
+      "NCB"
+    ],
+    "cohortCapital": 2400000000,
+    "params": {
+      "riskAversion": 2.5,
+      "leverageTarget": 1.0,
+      "momentumLookback": 10,
+      "panicSensitivity": 2.2,
+      "runThreshold": 0.42,
+      "rebalanceSpeed": 0.35
+    }
+  },
+  {
+    "id": "ABM_FED_GOLD_RULE",
+    "name": "Historical Fed Gold-Standard Reaction",
+    "kind": "CENTRAL_BANK_POLICY",
+    "entityId": "FED_NY_29",
+    "targetInstrumentIds": [
+      "UST_LONG_29",
+      "GOLD_29"
+    ],
+    "cohortCapital": 0,
+    "params": {
+      "riskAversion": 2.0,
+      "leverageTarget": 1.0,
+      "momentumLookback": 20,
+      "panicSensitivity": 0.5,
+      "runThreshold": 0.7,
+      "rebalanceSpeed": 0.15
+    }
+  }
+]

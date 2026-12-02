@@ -1,0 +1,31 @@
+{
+  "defaultCouplingAlpha": 0.85,
+  "tempImpactHalfLifeDays": 2.5,
+  "contagionEquityBeta": 0.55,
+  "contagionSpreadBpsBeta": 480,
+  "panicExcitationAlpha": 0.42,
+  "panicDecayRate": 0.07,
+  "maxLogPriceDeviation": 2.5,
+  "macroModules": [
+    {
+      "moduleType": "HOUSING_CREDIT_MULTIPLIER",
+      "enabled": true,
+      "params": {
+        "housingEquityElasticity": 0.95,
+        "repoHaircutSensitivity": 1.8,
+        "delinquencyFeedback": 0.75,
+        "qeReliefWeight": 0.55
+      }
+    },
+    {
+      "moduleType": "TAYLOR_MONETARY_RULE",
+      "enabled": true,
+      "params": {
+        "neutralRate": 2.25,
+        "inflationTarget": 2.0,
+        "piWeight": 1.5,
+        "gapWeight": 0.65
+      }
+    }
+  ]
+}

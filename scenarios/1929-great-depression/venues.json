@@ -1,0 +1,55 @@
+[
+  {
+    "id": "NYSE_1929",
+    "venueType": "CLOB",
+    "name": "New York Stock Exchange (1929 Floor)",
+    "currency": "USD",
+    "settlementDays": 1,
+    "commissionBps": 25,
+    "baseSpreadBps": 20,
+    "tempImpactEta": 0.22,
+    "permImpactGamma": 0.12,
+    "uptickRuleEnabled": false,
+    "shortSaleBanSectors": [],
+    "circuitBreakerLevelsPct": [],
+    "tapeDelay": {
+      "enabled": true,
+      "volumeThreshold": 8000000,
+      "maxDelayMinutes": 150
+    }
+  },
+  {
+    "id": "CALL_MONEY_DESK",
+    "venueType": "OTC_RFQ",
+    "name": "NYSE Money Post (Call Loan Desk)",
+    "currency": "USD",
+    "settlementDays": 0,
+    "commissionBps": 5,
+    "baseSpreadBps": 30,
+    "tempImpactEta": 0.18,
+    "permImpactGamma": 0.08,
+    "dealerEntityIds": [
+      "JPM_SYNDICATE",
+      "NATIONAL_CITY_BANK"
+    ],
+    "noBidPanicThreshold": 0.88,
+    "spreadPanicMultiplier": 5.0
+  },
+  {
+    "id": "GOLD_STANDARD_WINDOW",
+    "venueType": "PEGGED_FX",
+    "name": "US Gold Standard Convertibility Window",
+    "currency": "USD",
+    "settlementDays": 1,
+    "commissionBps": 2,
+    "baseSpreadBps": 5,
+    "tempImpactEta": 0.05,
+    "permImpactGamma": 0.05,
+    "centralBankEntityId": "FED_NY_29",
+    "peggedInstrumentId": "GOLD_29",
+    "pegRate": 20.67,
+    "bandPct": 0.005,
+    "reserveBreakThreshold": 0.35,
+    "postBreakDevaluationPct": 0.69
+  }
+]

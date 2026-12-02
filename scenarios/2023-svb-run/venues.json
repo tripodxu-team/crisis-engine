@@ -1,0 +1,20 @@
+[
+  {
+    "id": "NASDAQ_2023",
+    "venueType": "CLOB",
+    "name": "Nasdaq / NYSE Modern Electronic Venue",
+    "currency": "USD",
+    "settlementDays": 2,
+    "commissionBps": 1,
+    "baseSpreadBps": 4,
+    "tempImpactEta": 0.12,
+    "permImpactGamma": 0.06,
+    "uptickRuleEnabled": false,
+    "shortSaleBanSectors": [],
+    "circuitBreakerLevelsPct": [
+      0.07,
+      0.13,
+      0.2
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "A23_SVB_PRE",
+    "description": "SVB Close Before Run Announcement",
+    "date": "2023-03-08",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "SIVB",
+    "expectedValue": 267.83,
+    "tolerancePct": 0.005,
+    "sourceCitation": "Nasdaq Historical Record"
+  },
+  {
+    "id": "A23_SVB_CRASH",
+    "description": "SVB -60% Collapse Day",
+    "date": "2023-03-09",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "SIVB",
+    "expectedValue": 106.04,
+    "tolerancePct": 0.005,
+    "sourceCitation": "Nasdaq Historical Record"
+  },
+  {
+    "id": "A23_FED_RATE",
+    "description": "Effective Fed Funds Rate March 2023",
+    "date": "2023-03-10",
+    "seriesKind": "MACRO",
+    "refId": "POLICY_RATE",
+    "expectedValue": 4.57,
+    "tolerancePct": 0.05,
+    "sourceCitation": "FRED DFF"
+  }
+]

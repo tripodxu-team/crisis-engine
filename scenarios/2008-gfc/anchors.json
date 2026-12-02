@@ -1,0 +1,122 @@
+[
+  {
+    "id": "A08_SPX_PEAK",
+    "description": "S&P 500 Pre-GFC All-Time Closing Peak",
+    "date": "2007-10-09",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "SPX",
+    "expectedValue": 1565.15,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "A08_WTI_PEAK",
+    "description": "WTI Crude Oil Intraday Spike $147.27",
+    "date": "2008-07-11",
+    "seriesKind": "INSTRUMENT_HIGH",
+    "refId": "WTI_OIL",
+    "expectedValue": 147.27,
+    "tolerancePct": 0.01,
+    "sourceCitation": "FRED DCOILWTICO / NYMEX"
+  },
+  {
+    "id": "A08_LEH_CLOSE",
+    "description": "Lehman Bankruptcy Day Close ($0.21)",
+    "date": "2008-09-15",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "LEH",
+    "expectedValue": 0.21,
+    "tolerancePct": 0.05,
+    "sourceCitation": "NYSE Historical Tape"
+  },
+  {
+    "id": "A08_SPX_LEH",
+    "description": "S&P 500 Lehman Bankruptcy Close",
+    "date": "2008-09-15",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "SPX",
+    "expectedValue": 1192.7,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "A08_MMF_BREAK",
+    "description": "Reserve Primary Fund Breaks the Buck ($0.97)",
+    "date": "2008-09-16",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "MMF_RESERVE",
+    "expectedValue": 0.97,
+    "tolerancePct": 0.005,
+    "sourceCitation": "SEC / FCIC Final Report"
+  },
+  {
+    "id": "A08_SPX_TARP_NO",
+    "description": "S&P 500 TARP Rejection Crash Close",
+    "date": "2008-09-29",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "SPX",
+    "expectedValue": 1106.42,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "A08_TED_PEAK",
+    "description": "TED Spread Systemic Peak (~4.58%)",
+    "date": "2008-10-10",
+    "seriesKind": "MACRO",
+    "refId": "TED_SPREAD",
+    "expectedValue": 4.58,
+    "tolerancePct": 0.05,
+    "sourceCitation": "FRED TEDRATE"
+  },
+  {
+    "id": "A08_VIX_INTRADAY",
+    "description": "CBOE VIX Intraday Peak 89.53",
+    "date": "2008-10-24",
+    "seriesKind": "INSTRUMENT_HIGH",
+    "refId": "VIX",
+    "expectedValue": 89.53,
+    "tolerancePct": 0.005,
+    "sourceCitation": "CBOE / FRED VIXCLS"
+  },
+  {
+    "id": "A08_VIX_CLOSE_MAX",
+    "description": "CBOE VIX Record Closing Peak 80.86",
+    "date": "2008-11-20",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "VIX",
+    "expectedValue": 80.86,
+    "tolerancePct": 0.005,
+    "sourceCitation": "FRED VIXCLS"
+  },
+  {
+    "id": "A08_SPX_INTRADAY_666",
+    "description": "S&P 500 Intraday Devil's Low 666.79",
+    "date": "2009-03-06",
+    "seriesKind": "INSTRUMENT_LOW",
+    "refId": "SPX",
+    "expectedValue": 666.79,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "A08_SPX_BOTTOM",
+    "description": "S&P 500 Closing Trough 676.53",
+    "date": "2009-03-09",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "SPX",
+    "expectedValue": 676.53,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "A08_ABX_CRASH",
+    "description": "ABX.HE 06-2 BBB- Subprime Collapse (~3.1)",
+    "date": "2009-03-09",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "ABX_06_2_BBB_MINUS",
+    "expectedValue": 3.1,
+    "tolerancePct": 0.05,
+    "sourceCitation": "FCIC / NY Fed Benchmark"
+  }
+]

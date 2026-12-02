@@ -1,0 +1,40 @@
+[
+  {
+    "id": "ABM_FX_SPECULATORS_97",
+    "name": "Offshore Currency Speculators",
+    "kind": "BEAR_RAIDER",
+    "targetInstrumentIds": [
+      "SET_THAI",
+      "KOSPI_KR",
+      "THAI_USD_BOND"
+    ],
+    "cohortCapital": 18000000000,
+    "params": {
+      "riskAversion": 0.45,
+      "leverageTarget": 8.0,
+      "momentumLookback": 10,
+      "panicSensitivity": 1.4,
+      "runThreshold": 0.25,
+      "rebalanceSpeed": 0.7
+    }
+  },
+  {
+    "id": "ABM_EM_CAPITAL_FLIGHT",
+    "name": "Foreign Short-Term Capital Outflow Cohort",
+    "kind": "DEPOSITOR_COHORT",
+    "targetInstrumentIds": [
+      "SET_THAI",
+      "KOSPI_KR",
+      "HSI_HK"
+    ],
+    "cohortCapital": 95000000000,
+    "params": {
+      "riskAversion": 2.4,
+      "leverageTarget": 1.0,
+      "momentumLookback": 8,
+      "panicSensitivity": 2.2,
+      "runThreshold": 0.35,
+      "rebalanceSpeed": 0.65
+    }
+  }
+]

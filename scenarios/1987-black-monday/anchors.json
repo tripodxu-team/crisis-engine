@@ -1,0 +1,42 @@
+[
+  {
+    "id": "A87_PEAK",
+    "description": "1987 Pre-Crash DJIA Peak",
+    "date": "1987-08-25",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "DJIA_87",
+    "expectedValue": 2722.42,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "A87_BLACK_MON_DJIA",
+    "description": "Black Monday DJIA Close (-22.61%)",
+    "date": "1987-10-19",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "DJIA_87",
+    "expectedValue": 1738.74,
+    "tolerancePct": 0.002,
+    "sourceCitation": "NYSE / S&P DJI"
+  },
+  {
+    "id": "A87_BLACK_MON_SPX",
+    "description": "Black Monday S&P 500 Close (-20.47%)",
+    "date": "1987-10-19",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "SPX_87",
+    "expectedValue": 224.84,
+    "tolerancePct": 0.002,
+    "sourceCitation": "S&P Dow Jones Indices"
+  },
+  {
+    "id": "A87_BLACK_MON_VOL",
+    "description": "Black Monday Record 604M Volume",
+    "date": "1987-10-19",
+    "seriesKind": "INSTRUMENT_VOLUME",
+    "refId": "DJIA_87",
+    "expectedValue": 604330000,
+    "tolerancePct": 0.01,
+    "sourceCitation": "NYSE Historical Record"
+  }
+]

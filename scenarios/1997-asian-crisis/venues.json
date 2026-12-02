@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ASIA_EQUITY_CLOB",
+    "venueType": "CLOB",
+    "name": "Bangkok / Seoul / HK Regional Equity Exchanges",
+    "currency": "USD",
+    "settlementDays": 3,
+    "commissionBps": 12,
+    "baseSpreadBps": 25,
+    "tempImpactEta": 0.22,
+    "permImpactGamma": 0.12,
+    "uptickRuleEnabled": false,
+    "shortSaleBanSectors": [],
+    "circuitBreakerLevelsPct": [
+      0.1,
+      0.2
+    ]
+  },
+  {
+    "id": "BKK_FX_PEG_WINDOW",
+    "venueType": "PEGGED_FX",
+    "name": "Bank of Thailand USD/THB Pegged FX Window (~25.5)",
+    "currency": "USD",
+    "settlementDays": 2,
+    "commissionBps": 4,
+    "baseSpreadBps": 12,
+    "tempImpactEta": 0.14,
+    "permImpactGamma": 0.1,
+    "centralBankEntityId": "BANK_OF_THAILAND",
+    "peggedInstrumentId": "THB_USD",
+    "pegRate": 25.5,
+    "bandPct": 0.02,
+    "reserveBreakThreshold": 0.25,
+    "postBreakDevaluationPct": 0.65
+  }
+]

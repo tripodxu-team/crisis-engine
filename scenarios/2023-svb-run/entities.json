@@ -1,0 +1,150 @@
+[
+  {
+    "id": "PLAYER_MACRO_23",
+    "name": "Macro & Bank-Credit Trader",
+    "roleType": "HEDGE_FUND",
+    "playable": true,
+    "playableDescription": "以 $20M 资金交易区域银行股、长久期国债与科技股，博弈加息周期尾部风险。",
+    "initialCash": 20000000,
+    "custodyEntityId": "SVB_BANK",
+    "rehypothecationRatio": 0.0,
+    "illiquidAssets": 0,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 0,
+    "policyReserves": 0,
+    "initialHoldings": [],
+    "obligations": [],
+    "marginPolicy": {
+      "initialMarginRatio": 0.25,
+      "maintenanceMarginRatio": 0.15,
+      "marginCallGraceTicks": 2
+    },
+    "minCapitalRatio": 0.05,
+    "minLiquidityCoverage": 0.1,
+    "systemicWeight": 0.02,
+    "allowedCommandGroups": [
+      "MARKET",
+      "SANDBOX"
+    ]
+  },
+  {
+    "id": "SVB_BANK",
+    "name": "Silicon Valley Bank (92% Uninsured Deposits)",
+    "roleType": "COMMERCIAL_BANK",
+    "playable": true,
+    "playableDescription": "管理 $209B 资产负债表：海量未保险科创活期存款 + 长期低息 HTM 国债/MBS 浮亏。",
+    "initialCash": 4500000000,
+    "illiquidAssets": 95000000000,
+    "demandDeposits": 173000000000,
+    "insuredDepositRatio": 0.08,
+    "longTermDebt": 16000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "UST_10Y_HTM",
+        "quantity": 1050000000,
+        "accountingBook": "HTM",
+        "avgCost": 98.5
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "JPM_23",
+        "amount": 12000000000,
+        "fundingType": "INTERBANK",
+        "maturityDays": 1
+      }
+    ],
+    "minCapitalRatio": 0.04,
+    "minLiquidityCoverage": 0.25,
+    "systemicWeight": 0.78,
+    "allowedCommandGroups": [
+      "MARKET",
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "FIRST_REPUBLIC",
+    "name": "First Republic Bank",
+    "roleType": "COMMERCIAL_BANK",
+    "playable": false,
+    "initialCash": 8000000000,
+    "illiquidAssets": 168000000000,
+    "demandDeposits": 176000000000,
+    "insuredDepositRatio": 0.32,
+    "longTermDebt": 14000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "UST_10Y_HTM",
+        "quantity": 360000000,
+        "accountingBook": "HTM",
+        "avgCost": 96.0
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "JPM_23",
+        "amount": 18000000000,
+        "fundingType": "INTERBANK",
+        "maturityDays": 7
+      }
+    ],
+    "minCapitalRatio": 0.04,
+    "minLiquidityCoverage": 0.22,
+    "systemicWeight": 0.7,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "JPM_23",
+    "name": "JPMorgan Chase (Mega-Bank Safe Haven)",
+    "roleType": "COMMERCIAL_BANK",
+    "playable": false,
+    "initialCash": 550000000000,
+    "illiquidAssets": 2400000000000,
+    "demandDeposits": 2300000000000,
+    "insuredDepositRatio": 0.6,
+    "longTermDebt": 420000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "UST_10Y_HTM",
+        "quantity": 2000000000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [],
+    "minCapitalRatio": 0.06,
+    "minLiquidityCoverage": 0.25,
+    "systemicWeight": 0.95,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "FED_FDIC_23",
+    "name": "Federal Reserve & FDIC (BTFP Facility)",
+    "roleType": "CENTRAL_BANK",
+    "playable": true,
+    "playableDescription": "提前推出按面值抵押的 BTFP 流动性工具或宣布系统性风险全额存款兜底，避免区域银行多米诺。",
+    "initialCash": 1000000000000,
+    "illiquidAssets": 2000000000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 1.0,
+    "longTermDebt": 0,
+    "policyReserves": 3000000000000,
+    "initialHoldings": [],
+    "obligations": [],
+    "minCapitalRatio": 0.0,
+    "minLiquidityCoverage": 0.0,
+    "systemicWeight": 1.0,
+    "allowedCommandGroups": [
+      "POLICY",
+      "INSTITUTION",
+      "SANDBOX"
+    ]
+  }
+]

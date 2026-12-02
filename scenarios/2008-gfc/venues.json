@@ -1,0 +1,56 @@
+[
+  {
+    "id": "NYSE_NASDAQ_08",
+    "venueType": "CLOB",
+    "name": "NYSE / Nasdaq Electronic CLOB",
+    "currency": "USD",
+    "settlementDays": 3,
+    "commissionBps": 3,
+    "baseSpreadBps": 6,
+    "tempImpactEta": 0.14,
+    "permImpactGamma": 0.07,
+    "uptickRuleEnabled": false,
+    "shortSaleBanSectors": [],
+    "circuitBreakerLevelsPct": [
+      0.1,
+      0.2,
+      0.3
+    ]
+  },
+  {
+    "id": "WALL_ST_OTC_CREDIT",
+    "venueType": "OTC_RFQ",
+    "name": "Wall Street Bilateral Credit & Structured Desk (ISDA/OTC)",
+    "currency": "USD",
+    "settlementDays": 1,
+    "commissionBps": 12,
+    "baseSpreadBps": 35,
+    "tempImpactEta": 0.28,
+    "permImpactGamma": 0.16,
+    "dealerEntityIds": [
+      "GOLDMAN_SACHS",
+      "JPMORGAN_CHASE",
+      "LEHMAN_BROTHERS",
+      "AIG_FP"
+    ],
+    "noBidPanicThreshold": 0.82,
+    "spreadPanicMultiplier": 8.0
+  },
+  {
+    "id": "TRIPARTY_REPO_DESK",
+    "venueType": "OTC_RFQ",
+    "name": "Tri-Party Repo & Sovereign Rates Desk",
+    "currency": "USD",
+    "settlementDays": 0,
+    "commissionBps": 2,
+    "baseSpreadBps": 8,
+    "tempImpactEta": 0.1,
+    "permImpactGamma": 0.05,
+    "dealerEntityIds": [
+      "JPMORGAN_CHASE",
+      "GOLDMAN_SACHS"
+    ],
+    "noBidPanicThreshold": 0.9,
+    "spreadPanicMultiplier": 6.0
+  }
+]

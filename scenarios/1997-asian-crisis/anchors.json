@@ -1,0 +1,32 @@
+[
+  {
+    "id": "A97_THB_PRE",
+    "description": "Thai Baht Pegged Around ~25.62 in Early 1997",
+    "date": "1997-01-02",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "THB_USD",
+    "expectedValue": 25.62,
+    "tolerancePct": 0.01,
+    "sourceCitation": "FRED DEXTHUS"
+  },
+  {
+    "id": "A97_THB_PEAK",
+    "description": "Thai Baht Collapses Above 53/USD in Jan 1998",
+    "date": "1998-01-12",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "THB_USD",
+    "expectedValue": 54.0,
+    "tolerancePct": 0.06,
+    "sourceCitation": "FRED DEXTHUS"
+  },
+  {
+    "id": "A97_KRW_CRASH",
+    "description": "Korean Won Crashes Above 1700/USD in Dec 1997",
+    "date": "1997-12-23",
+    "seriesKind": "INSTRUMENT_CLOSE",
+    "refId": "KRW_USD",
+    "expectedValue": 1960.0,
+    "tolerancePct": 0.08,
+    "sourceCitation": "FRED DEXKOUS"
+  }
+]

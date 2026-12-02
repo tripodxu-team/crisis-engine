@@ -1,0 +1,44 @@
+{
+  "id": "2008-gfc",
+  "version": "1.0.0",
+  "name": "2008 全球金融海啸与次贷危机",
+  "subtitle": "Subprime Securitization, Repo Haircut Spiral, Lehman Collapse & Systemic Rescue (2006–2009)",
+  "description": "基于 FRED、美国财政部与 FCIC 权威史料，完整覆盖美国房价见顶、ABX/CDO 瀑布击穿、贝尔斯登与雷曼挤兑、AIG CDS 传染、货币基金跌破面值、SEC 禁空令、TARP 博弈与 QE1 大底。",
+  "eraTheme": "BLOOMBERG_DARK_2008",
+  "baseCurrency": "USD",
+  "startDate": "2006-06-01",
+  "endDate": "2009-06-30",
+  "benchmarkInstrumentId": "SPX",
+  "policyRateMacroKey": "POLICY_RATE",
+  "stressSpreadMacroKey": "TED_SPREAD",
+  "volatilityMacroKey": "VIX",
+  "defaultSeed": 20080915,
+  "dataShardFiles": [
+    "data/2006.json",
+    "data/2007.json",
+    "data/2008.json",
+    "data/2009.json"
+  ],
+  "subScenarios": [
+    {
+      "id": "the-big-short-2007",
+      "name": "大空头：穿越流动性挤压 (2007.01–2008.11)",
+      "description": "作为精品对冲基金做空 ABX.HE 与投行 CDS，熬过持续的保费出血与交易对手冻结风险。",
+      "startDate": "2007-01-03",
+      "endDate": "2008-11-28",
+      "recommendedRoleId": "PLAYER_HEDGE_FUND_08",
+      "recommendedMode": "TRADER",
+      "difficulty": "HARD"
+    },
+    {
+      "id": "lehman-weekend-2008",
+      "name": "雷曼 72 小时与系统性防线 (2008.08–2008.11)",
+      "description": "扮演美联储/财政部或顶级投行，决定救助还是放任雷曼违约，亲眼见证平行宇宙中的货币基金与全球信贷演化。",
+      "startDate": "2008-08-01",
+      "endDate": "2008-11-28",
+      "recommendedRoleId": "FED_TREASURY_08",
+      "recommendedMode": "INTERVENTION",
+      "difficulty": "EXTREME"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "1997-asian-crisis",
+  "version": "1997.1.0",
+  "name": "1997 亚洲金融风暴：泰铢狙击与汇率传染",
+  "subtitle": "Fixed FX Peg Speculative Attack, Reserve Exhaustion & Currency Mismatch Contagion (1997–1998)",
+  "description": "零引擎改码接入的第五场景：基于 FRED 真实泰铢/韩元/林吉特日线汇率，模拟量子基金狙击固定汇率锚、泰国央行耗尽 $330 亿净外汇储备被迫脱钩，以及外币债务错配向韩国、香港全面蔓延。",
+  "eraTheme": "QUANT_LAB_NEUTRAL",
+  "baseCurrency": "USD",
+  "startDate": "1997-01-02",
+  "endDate": "1998-06-30",
+  "benchmarkInstrumentId": "SET_THAI",
+  "policyRateMacroKey": "POLICY_RATE",
+  "volatilityMacroKey": "VIX",
+  "defaultSeed": 19970702,
+  "dataShardFiles": [
+    "data/1997.json"
+  ],
+  "subScenarios": [
+    {
+      "id": "baht-peg-battle",
+      "name": "泰铢联系汇率保卫战 (1997.04–1997.10)",
+      "description": "扮演量子基金发起远期外汇做空攻击，或扮演泰国央行抉择死守储备还是提前有序浮动汇率。",
+      "startDate": "1997-04-01",
+      "endDate": "1997-10-31",
+      "recommendedRoleId": "BANK_OF_THAILAND",
+      "recommendedMode": "INTERVENTION",
+      "difficulty": "EXTREME"
+    }
+  ]
+}

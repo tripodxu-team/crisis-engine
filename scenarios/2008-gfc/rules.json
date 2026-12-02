@@ -1,0 +1,467 @@
+[
+  {
+    "id": "EVT_08_BNP_FREEZE",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "法国巴黎银行冻结三只次贷基金",
+    "headline": "BNP Paribas Freezes 3 ABS Funds Citing 'Complete Evaporation of Liquidity'",
+    "summary": "2007年8月9日成为全球银行间拆借冻结的起点，TED 利差跳涨，欧洲央行紧急注入 950 亿欧元。",
+    "severity": "WARNING",
+    "triggerDate": "2007-08-09",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.22
+      },
+      {
+        "type": "SET_HAIRCUT_MULTIPLIER",
+        "value": 1.35
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "liquidity",
+      "subprime"
+    ]
+  },
+  {
+    "id": "EVT_08_BEAR_RESCUE",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "贝尔斯登挤兑与摩根大通 $2 紧急收购",
+    "headline": "Bear Stearns Collapses in Repo Run; JPMorgan Acquires Firm for $2/Share with Fed Backstop",
+    "summary": "华尔街第五大投行在 72 小时内失去隔夜回购融资，美联储动用 13(3) 紧急条款提供 290 亿美元兜底。",
+    "severity": "CRITICAL",
+    "triggerDate": "2008-03-17",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "ENTITY_DEFAULT",
+        "targetId": "BEAR_STEARNS"
+      },
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.28
+      },
+      {
+        "type": "SET_POLICY_RATE",
+        "value": 2.25
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "investment-bank",
+      "repo-run"
+    ]
+  },
+  {
+    "id": "EVT_08_GSE_CONSERVATORSHIP",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "两房（房利美/房地美）被联邦政府接管",
+    "headline": "Treasury Places Fannie Mae and Freddie Mac into Federal Conservatorship",
+    "summary": "两房普通股几乎清零，但政府显性担保 5 万亿美元机构 MBS 避免了房贷利率失控。",
+    "severity": "CRITICAL",
+    "triggerDate": "2008-09-08",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.18
+      },
+      {
+        "type": "SHOCK_PRICE_PCT",
+        "targetId": "FNM",
+        "value": -0.8
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "gse",
+      "housing"
+    ]
+  },
+  {
+    "id": "EVT_08_LEHMAN_CHAPTER11",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "雷曼兄弟申请第 11 章破产保护",
+    "headline": "LEHMAN BROTHERS FILES CHAPTER 11: $639B Bankruptcy Shakes Global Financial Architecture",
+    "summary": "美联储与财政部拒绝提供政府担保，巴克莱收购告吹。雷曼破产瞬间冻结全球主经纪商资产并引爆 CDS 赔付链。",
+    "severity": "SYSTEMIC",
+    "triggerDate": "2008-09-15",
+    "predicates": [
+      {
+        "target": "ENTITY_LCR",
+        "refId": "LEHMAN_BROTHERS",
+        "op": "LT",
+        "value": 0.45
+      }
+    ],
+    "counterfactualFallbackRuleId": "EVT_08_LEHMAN_RESCUED_CF",
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "ENTITY_DEFAULT",
+        "targetId": "LEHMAN_BROTHERS"
+      },
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.55
+      },
+      {
+        "type": "SET_HAIRCUT_MULTIPLIER",
+        "value": 2.4
+      }
+    ],
+    "choices": [
+      {
+        "id": "CH_RESCUE_LEHMAN",
+        "label": "紧急注入 $350 亿资本并提供联储流动性兜底",
+        "description": "强行阻断雷曼无序违约，避免货币基金跌破面值，但面临严厉国会质询与财政风险敞口。",
+        "requiredRoleTypes": [
+          "CENTRAL_BANK",
+          "COMMERCIAL_BANK"
+        ],
+        "effects": [
+          {
+            "type": "ENTITY_LIQUIDITY_INJECTION",
+            "targetId": "LEHMAN_BROTHERS",
+            "value": 35000000000
+          },
+          {
+            "type": "SHOCK_PANIC",
+            "value": -0.25
+          }
+        ]
+      },
+      {
+        "id": "CH_LET_LEHMAN_FAIL",
+        "label": "坚持反道德风险原则，允许雷曼破产清算",
+        "description": "沿真实历史轨道演化，全球 Repo、商业票据与货币市场基金将瞬间进入休克状态。",
+        "requiredRoleTypes": [
+          "CENTRAL_BANK"
+        ],
+        "effects": [
+          {
+            "type": "ENTITY_DEFAULT",
+            "targetId": "LEHMAN_BROTHERS"
+          },
+          {
+            "type": "SHOCK_PANIC",
+            "value": 0.45
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "lehman",
+      "systemic",
+      "branching"
+    ]
+  },
+  {
+    "id": "EVT_08_LEHMAN_RESCUED_CF",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "【历史分叉】雷曼获流动性担保有序重组！",
+    "headline": "COUNTERFACTUAL: Lehman Brothers Stabilized via Emergency Capital Bridge; Systemic Freeze Softened",
+    "summary": "由于玩家提前去杠杆或央行/大行注入流动性，雷曼未触发无序破产，货币市场基金与全球商业票据市场躲过最惨烈休克，但次贷坏账与 AIG 压力依然存在。",
+    "severity": "INFO",
+    "triggerDate": "2008-09-15",
+    "predicates": [
+      {
+        "target": "ENTITY_LCR",
+        "refId": "LEHMAN_BROTHERS",
+        "op": "GTE",
+        "value": 0.45
+      }
+    ],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": -0.22
+      },
+      {
+        "type": "SHOCK_PRICE_PCT",
+        "targetId": "SPX",
+        "value": 0.05
+      },
+      {
+        "type": "SHOCK_PRICE_PCT",
+        "targetId": "MS",
+        "value": 0.14
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "counterfactual",
+      "lehman",
+      "branching"
+    ]
+  },
+  {
+    "id": "EVT_08_MMF_BREAKS_BUCK",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "Reserve Primary 货币基金跌破 $1 面值",
+    "headline": "Reserve Primary Fund 'Breaks the Buck' at $0.97 on Lehman Paper; $3.5T Money Market Panics",
+    "summary": "仅因雷曼商业票据违约，620 亿美元货币基金净值跌破面值，机构投资者单周狂赎超 3000 亿美元！",
+    "severity": "SYSTEMIC",
+    "triggerDate": "2008-09-16",
+    "predicates": [
+      {
+        "target": "ENTITY_STATUS",
+        "refId": "LEHMAN_BROTHERS",
+        "op": "EQ",
+        "value": "DEFAULTED"
+      }
+    ],
+    "counterfactualFallbackRuleId": "EVT_08_MMF_STABLE_CF",
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "ENTITY_DEFAULT",
+        "targetId": "RESERVE_PRIMARY_MMF"
+      },
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.35
+      },
+      {
+        "type": "SHOCK_MACRO",
+        "targetId": "TED_SPREAD",
+        "value": 1.8
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "mmf",
+      "contagion",
+      "branching"
+    ]
+  },
+  {
+    "id": "EVT_08_MMF_STABLE_CF",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "【历史分叉】货币市场基金维持 $1.00 面值",
+    "headline": "COUNTERFACTUAL: Lehman Survival Keeps Reserve Primary Fund at $1.00 Par; Commercial Paper Stays Open",
+    "summary": "雷曼商票未被清零，货币基金挤兑潮成功避免，但市场焦点迅速转向 AIG 抵押品危机。",
+    "severity": "INFO",
+    "triggerDate": "2008-09-16",
+    "predicates": [
+      {
+        "target": "ENTITY_STATUS",
+        "refId": "LEHMAN_BROTHERS",
+        "op": "NEQ",
+        "value": "DEFAULTED"
+      }
+    ],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": -0.15
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "counterfactual",
+      "mmf"
+    ]
+  },
+  {
+    "id": "EVT_08_AIG_BAILOUT",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "美联储 $850 亿紧急接管 AIG",
+    "headline": "Fed Extends $85B Emergency Credit Line to AIG in Exchange for 79.9% Equity Stake",
+    "summary": "AIG 金融产品部门售出数千亿美元裸 CDS，评级下调引发致命抵押品追缴；联储连夜出手防止高盛/欧资大行连锁崩盘。",
+    "severity": "CRITICAL",
+    "triggerDate": "2008-09-16",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "ENTITY_LIQUIDITY_INJECTION",
+        "targetId": "AIG_FP",
+        "value": 85000000000
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "aig",
+      "cds",
+      "bailout"
+    ]
+  },
+  {
+    "id": "EVT_08_SEC_SHORT_BAN",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "SEC 紧急禁止卖空 799 只金融股",
+    "headline": "SEC Imposes Emergency Temporary Short-Sale Ban on 799 Financial Stocks",
+    "summary": "监管层史无前例禁止新建金融板块空头，引发剧烈空头回补，同时期权与做市流动性显著扭曲。",
+    "severity": "WARNING",
+    "triggerDate": "2008-09-19",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "TOGGLE_SHORT_BAN",
+        "targetId": "NYSE_NASDAQ_08",
+        "value": true,
+        "params": {
+          "sector": "FINANCIALS"
+        }
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "regulation",
+      "short-ban"
+    ]
+  },
+  {
+    "id": "EVT_08_SEC_SHORT_BAN_LIFT",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "SEC 金融股临时禁空令到期解除",
+    "headline": "SEC Financial Short-Sale Ban Expires Following TARP Enactment",
+    "summary": "禁空令解除，金融股恢复双边定价与抛压出清。",
+    "severity": "INFO",
+    "triggerDate": "2008-10-09",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "TOGGLE_SHORT_BAN",
+        "targetId": "NYSE_NASDAQ_08",
+        "value": false,
+        "params": {
+          "sector": "FINANCIALS"
+        }
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "regulation"
+    ]
+  },
+  {
+    "id": "EVT_08_TARP_REJECTED",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "众议院否决 $7000 亿 TARP 救市法案",
+    "headline": "HOUSE REJECTS $700B TARP BAILOUT (205-228): Dow Plunges Record 777.68 Points!",
+    "summary": "政治僵局令市场彻底绝望，美股单日蒸发 1.2 万亿美元市值，银行间拆借利率全线失控。",
+    "severity": "SYSTEMIC",
+    "triggerDate": "2008-09-29",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.42
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "tarp",
+      "politics",
+      "crash"
+    ]
+  },
+  {
+    "id": "EVT_08_ZIRP_QE1",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "美联储降至零利率（ZIRP）并启动 QE1",
+    "headline": "FOMC Cuts Target Rate to 0.00%–0.25% & Commits to Large-Scale MBS/Treasury Purchases",
+    "summary": "美联储正式进入零利率与量化宽松时代，资产负债表迅速扩张逾两倍。",
+    "severity": "CRITICAL",
+    "triggerDate": "2008-12-16",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SET_POLICY_RATE",
+        "value": 0.15
+      },
+      {
+        "type": "SHOCK_PANIC",
+        "value": -0.25
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "fed",
+      "qe",
+      "zirp"
+    ]
+  },
+  {
+    "id": "ENDO_08_REPO_FREEZE",
+    "ruleKind": "ENDOGENOUS_TRIGGER",
+    "title": "【内生触发】三方回购市场折扣飙升（Repo Freeze）",
+    "headline": "SYSTEMIC LIQUIDITY ALERT: Repo Haircuts Spike Across Structured Collateral!",
+    "summary": "系统性恐慌突破阈值，三方回购清算银行大幅上调次级与结构化证券抵押折扣率。",
+    "severity": "SYSTEMIC",
+    "predicates": [
+      {
+        "target": "SYSTEM_PANIC",
+        "refId": "SYSTEM",
+        "op": "GTE",
+        "value": 0.68
+      }
+    ],
+    "once": false,
+    "cooldownDays": 20,
+    "effects": [
+      {
+        "type": "SET_HAIRCUT_MULTIPLIER",
+        "value": 2.0
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "endogenous",
+      "repo"
+    ]
+  },
+  {
+    "id": "ENDO_08_MS_LIQUIDITY_ALERT",
+    "ruleKind": "ENDOGENOUS_TRIGGER",
+    "title": "【内生触发】摩根士丹利遭遇主经纪商客户挤兑",
+    "headline": "COUNTERPARTY FLIGHT: Hedge Funds Pull Balances From Stressed Investment Bank",
+    "summary": "高波动传染令摩根士丹利流动性覆盖率触及红线，市场传出紧急寻求海外主权/银行注资消息。",
+    "severity": "CRITICAL",
+    "predicates": [
+      {
+        "target": "ENTITY_LCR",
+        "refId": "MORGAN_STANLEY",
+        "op": "LT",
+        "value": 0.22
+      }
+    ],
+    "once": false,
+    "cooldownDays": 25,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.2
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "endogenous",
+      "contagion"
+    ]
+  }
+]

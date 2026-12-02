@@ -1,0 +1,31 @@
+{
+  "id": "1987-black-monday",
+  "version": "1.0.0",
+  "name": "1987 黑色星期一：程序化组合保险闪崩",
+  "subtitle": "Portfolio Insurance Delta-Hedging Spiral, Specialist Exhaustion & Greenspan Put (1987)",
+  "description": "零引擎改码接入的第四场景：模拟 1987 年美债收益率突破 10% 后，程序化“组合保险（Portfolio Insurance）”越跌越卖的正反馈机制如何在无熔断机制下制造道指单日 -22.61% 史诗闪崩。",
+  "eraTheme": "BLOOMBERG_DARK_2008",
+  "baseCurrency": "USD",
+  "startDate": "1987-07-01",
+  "endDate": "1988-01-29",
+  "benchmarkInstrumentId": "DJIA_87",
+  "policyRateMacroKey": "POLICY_RATE",
+  "stressSpreadMacroKey": "CURVE_3M10Y",
+  "volatilityMacroKey": "REALIZED_VOL",
+  "defaultSeed": 19871019,
+  "dataShardFiles": [
+    "data/1987.json"
+  ],
+  "subScenarios": [
+    {
+      "id": "oct-19-flash",
+      "name": "黑色星期一风暴周 (1987.10.05–11.13)",
+      "description": "扮演格林斯潘或华尔街宏观交易员，应对单日 -22.6% 程序化踩踏与做市商资本枯竭。",
+      "startDate": "1987-10-05",
+      "endDate": "1987-11-13",
+      "recommendedRoleId": "FED_GREENSPAN_87",
+      "recommendedMode": "INTERVENTION",
+      "difficulty": "HARD"
+    }
+  ]
+}

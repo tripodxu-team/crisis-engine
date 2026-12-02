@@ -1,0 +1,30 @@
+{
+  "id": "2023-svb-run",
+  "version": "1.0.0",
+  "name": "2023 硅谷银行（SVB）48小时极速挤兑",
+  "subtitle": "Duration Mismatch, HTM Unrealized Losses & Social-Media Speed Bank Run (2023)",
+  "description": "零引擎改码接入的第三类金融危机场景包：验证引擎原生模拟高利率久期错配、HTM 隐藏浮亏、92% 未保险科创存款与 48 小时数字挤兑及 BTFP 救助的能力。",
+  "eraTheme": "QUANT_LAB_NEUTRAL",
+  "baseCurrency": "USD",
+  "startDate": "2023-01-03",
+  "endDate": "2023-05-31",
+  "benchmarkInstrumentId": "KRE_REGIONAL",
+  "policyRateMacroKey": "POLICY_RATE",
+  "volatilityMacroKey": "VIX",
+  "defaultSeed": 20230310,
+  "dataShardFiles": [
+    "data/2023.json"
+  ],
+  "subScenarios": [
+    {
+      "id": "svb-48h-run",
+      "name": "阻止硅谷银行倒闭 (2023.02–04)",
+      "description": "扮演美联储或银行管理层，在 3 月 10 日前通过全额存款兜底或流动性窗口化解挤兑。",
+      "startDate": "2023-02-15",
+      "endDate": "2023-04-28",
+      "recommendedRoleId": "FED_FDIC_23",
+      "recommendedMode": "INTERVENTION",
+      "difficulty": "MEDIUM"
+    }
+  ]
+}

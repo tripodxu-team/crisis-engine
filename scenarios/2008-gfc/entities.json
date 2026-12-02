@@ -1,0 +1,396 @@
+[
+  {
+    "id": "PLAYER_HEDGE_FUND_08",
+    "name": "Boutique Macro & Credit Hedge Fund (Scion Path)",
+    "roleType": "HEDGE_FUND",
+    "playable": true,
+    "playableDescription": "管理 $50M 资本的精品对冲基金，可交易股票、SPX期权、做空 ABX.HE 与投行 CDS，注意主经纪商抵押品冻结与保费流出！",
+    "initialCash": 50000000,
+    "custodyEntityId": "LEHMAN_BROTHERS",
+    "rehypothecationRatio": 0.35,
+    "illiquidAssets": 0,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 0,
+    "policyReserves": 0,
+    "initialHoldings": [],
+    "obligations": [],
+    "marginPolicy": {
+      "initialMarginRatio": 0.25,
+      "maintenanceMarginRatio": 0.15,
+      "marginCallGraceTicks": 2
+    },
+    "minCapitalRatio": 0.05,
+    "minLiquidityCoverage": 0.1,
+    "systemicWeight": 0.02,
+    "allowedCommandGroups": [
+      "MARKET",
+      "SANDBOX"
+    ]
+  },
+  {
+    "id": "LEHMAN_BROTHERS",
+    "name": "Lehman Brothers Holdings (30.7x Leverage)",
+    "roleType": "INVESTMENT_BANK",
+    "playable": true,
+    "playableDescription": "扮演雷曼 CEO 理查德·富尔德：面对 30.7 倍高杠杆、巨额商业地产与次级 MBS 及每日滚续的隔夜 Repo，你能提前去杠杆活过 2008 年 9 月吗？",
+    "initialCash": 34000000000,
+    "illiquidAssets": 465000000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 355000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "ABX_06_2_BBB_MINUS",
+        "quantity": 650000000,
+        "accountingBook": "MTM"
+      },
+      {
+        "instrumentId": "ABX_06_2_AAA",
+        "quantity": 1200000000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "JPMORGAN_CHASE",
+        "amount": 138000000000,
+        "fundingType": "REPO",
+        "maturityDays": 1,
+        "collateralInstrumentId": "ABX_06_2_AAA"
+      },
+      {
+        "creditorEntityId": "RESERVE_PRIMARY_MMF",
+        "amount": 1200000000,
+        "fundingType": "INTERBANK",
+        "maturityDays": 7
+      },
+      {
+        "creditorEntityId": "CITIGROUP",
+        "amount": 42000000000,
+        "fundingType": "REPO",
+        "maturityDays": 1,
+        "collateralInstrumentId": "ABX_06_2_BBB_MINUS"
+      }
+    ],
+    "marginPolicy": {
+      "initialMarginRatio": 0.08,
+      "maintenanceMarginRatio": 0.04,
+      "marginCallGraceTicks": 1
+    },
+    "minCapitalRatio": 0.03,
+    "minLiquidityCoverage": 0.16,
+    "systemicWeight": 0.88,
+    "allowedCommandGroups": [
+      "MARKET",
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "BEAR_STEARNS",
+    "name": "Bear Stearns (33x Leverage)",
+    "roleType": "INVESTMENT_BANK",
+    "playable": false,
+    "initialCash": 18000000000,
+    "illiquidAssets": 285000000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 215000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "ABX_06_2_BBB_MINUS",
+        "quantity": 420000000,
+        "accountingBook": "MTM"
+      },
+      {
+        "instrumentId": "ABX_06_2_AAA",
+        "quantity": 500000000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "JPMORGAN_CHASE",
+        "amount": 92000000000,
+        "fundingType": "REPO",
+        "maturityDays": 1,
+        "collateralInstrumentId": "ABX_06_2_AAA"
+      },
+      {
+        "creditorEntityId": "GOLDMAN_SACHS",
+        "amount": 28000000000,
+        "fundingType": "INTERBANK",
+        "maturityDays": 1
+      }
+    ],
+    "minCapitalRatio": 0.03,
+    "minLiquidityCoverage": 0.15,
+    "systemicWeight": 0.72,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "AIG_FP",
+    "name": "AIG Financial Products (Naked CDS Super-Seller)",
+    "roleType": "INSURER",
+    "playable": false,
+    "initialCash": 42000000000,
+    "illiquidAssets": 810000000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 640000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "ABX_06_2_AAA",
+        "quantity": 1500000000,
+        "accountingBook": "MTM"
+      },
+      {
+        "instrumentId": "UST_10Y_BOND",
+        "quantity": 600000000,
+        "accountingBook": "HTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "GOLDMAN_SACHS",
+        "amount": 65000000000,
+        "fundingType": "CDS_MARGIN",
+        "maturityDays": 1
+      },
+      {
+        "creditorEntityId": "MORGAN_STANLEY",
+        "amount": 35000000000,
+        "fundingType": "CDS_MARGIN",
+        "maturityDays": 1
+      },
+      {
+        "creditorEntityId": "CITIGROUP",
+        "amount": 48000000000,
+        "fundingType": "CDS_MARGIN",
+        "maturityDays": 1
+      }
+    ],
+    "minCapitalRatio": 0.04,
+    "minLiquidityCoverage": 0.18,
+    "systemicWeight": 0.95,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "GOLDMAN_SACHS",
+    "name": "Goldman Sachs Group",
+    "roleType": "INVESTMENT_BANK",
+    "playable": true,
+    "playableDescription": "华尔街最敏捷的做市商与自营巨头，拥有强力对冲能力与 AIG 巨额对手方敞口。",
+    "initialCash": 95000000000,
+    "illiquidAssets": 760000000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 640000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "UST_10Y_BOND",
+        "quantity": 900000000,
+        "accountingBook": "MTM"
+      },
+      {
+        "instrumentId": "ABX_06_2_BBB_MINUS",
+        "quantity": -200000000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "JPMORGAN_CHASE",
+        "amount": 80000000000,
+        "fundingType": "REPO",
+        "maturityDays": 1
+      }
+    ],
+    "marginPolicy": {
+      "initialMarginRatio": 0.12,
+      "maintenanceMarginRatio": 0.06,
+      "marginCallGraceTicks": 2
+    },
+    "minCapitalRatio": 0.04,
+    "minLiquidityCoverage": 0.2,
+    "systemicWeight": 0.85,
+    "allowedCommandGroups": [
+      "MARKET",
+      "INSTITUTION",
+      "SANDBOX"
+    ]
+  },
+  {
+    "id": "MORGAN_STANLEY",
+    "name": "Morgan Stanley",
+    "roleType": "INVESTMENT_BANK",
+    "playable": false,
+    "initialCash": 62000000000,
+    "illiquidAssets": 690000000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 580000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "ABX_06_2_AAA",
+        "quantity": 750000000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "JPMORGAN_CHASE",
+        "amount": 95000000000,
+        "fundingType": "REPO",
+        "maturityDays": 1
+      }
+    ],
+    "minCapitalRatio": 0.04,
+    "minLiquidityCoverage": 0.18,
+    "systemicWeight": 0.8,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "CITIGROUP",
+    "name": "Citigroup (Off-Balance-Sheet SIV Giant)",
+    "roleType": "COMMERCIAL_BANK",
+    "playable": false,
+    "initialCash": 115000000000,
+    "illiquidAssets": 1650000000000,
+    "demandDeposits": 820000000000,
+    "insuredDepositRatio": 0.55,
+    "longTermDebt": 720000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "ABX_06_2_AAA",
+        "quantity": 1800000000,
+        "accountingBook": "MTM"
+      },
+      {
+        "instrumentId": "ABX_06_2_BBB_MINUS",
+        "quantity": 300000000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "JPMORGAN_CHASE",
+        "amount": 110000000000,
+        "fundingType": "INTERBANK",
+        "maturityDays": 7
+      }
+    ],
+    "minCapitalRatio": 0.04,
+    "minLiquidityCoverage": 0.16,
+    "systemicWeight": 0.9,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "JPMORGAN_CHASE",
+    "name": "JPMorgan Chase (Fortress Clearing Bank)",
+    "roleType": "COMMERCIAL_BANK",
+    "playable": true,
+    "playableDescription": "扮演杰米·戴蒙掌控堡垒资产负债表与三方回购清算枢纽，伺机抄底贝尔斯登/华盛顿互惠或抽干脆弱对手的 Repo 融资。",
+    "initialCash": 240000000000,
+    "illiquidAssets": 1350000000000,
+    "demandDeposits": 860000000000,
+    "insuredDepositRatio": 0.65,
+    "longTermDebt": 520000000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "UST_10Y_BOND",
+        "quantity": 1800000000,
+        "accountingBook": "HTM"
+      },
+      {
+        "instrumentId": "UST_3M_BILL",
+        "quantity": 1200000000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [],
+    "marginPolicy": {
+      "initialMarginRatio": 0.15,
+      "maintenanceMarginRatio": 0.08,
+      "marginCallGraceTicks": 3
+    },
+    "minCapitalRatio": 0.05,
+    "minLiquidityCoverage": 0.22,
+    "systemicWeight": 0.96,
+    "allowedCommandGroups": [
+      "MARKET",
+      "INSTITUTION",
+      "SANDBOX"
+    ]
+  },
+  {
+    "id": "RESERVE_PRIMARY_MMF",
+    "name": "The Reserve Primary Money Market Fund ($62B)",
+    "roleType": "MONEY_MARKET_FUND",
+    "playable": false,
+    "initialCash": 12000000000,
+    "illiquidAssets": 49000000000,
+    "demandDeposits": 60500000000,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 0,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "UST_3M_BILL",
+        "quantity": 150000000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [],
+    "minCapitalRatio": 0.005,
+    "minLiquidityCoverage": 0.18,
+    "systemicWeight": 0.78,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "FED_TREASURY_08",
+    "name": "Federal Reserve (Bernanke) & US Treasury (Paulson)",
+    "roleType": "CENTRAL_BANK",
+    "playable": true,
+    "playableDescription": "掌控联邦基金利率、紧急贴现与流动性工具、TARP 救助权与 SEC 禁空令，在道德风险与全球金融熔断间走钢丝。",
+    "initialCash": 850000000000,
+    "illiquidAssets": 2000000000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 1.0,
+    "longTermDebt": 0,
+    "policyReserves": 2500000000000,
+    "initialHoldings": [
+      {
+        "instrumentId": "UST_10Y_BOND",
+        "quantity": 5000000000,
+        "accountingBook": "HTM"
+      }
+    ],
+    "obligations": [],
+    "minCapitalRatio": 0.0,
+    "minLiquidityCoverage": 0.0,
+    "systemicWeight": 1.0,
+    "allowedCommandGroups": [
+      "POLICY",
+      "INSTITUTION",
+      "SANDBOX"
+    ]
+  }
+]

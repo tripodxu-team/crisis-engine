@@ -1,0 +1,234 @@
+[
+  {
+    "id": "PLAYER_TRADER_29",
+    "name": "Wall Street Speculator (Jesse Livermore Path)",
+    "roleType": "TRADER",
+    "playable": true,
+    "playableDescription": "以 $250,000 资本与 10% 保证金杠杆切入 1929 华尔街，可自由多空博弈、使用 Call Money 或避险国债黄金。",
+    "initialCash": 250000,
+    "custodyEntityId": "BANK_OF_US",
+    "rehypothecationRatio": 0.0,
+    "illiquidAssets": 0,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 0,
+    "policyReserves": 0,
+    "initialHoldings": [],
+    "obligations": [],
+    "marginPolicy": {
+      "initialMarginRatio": 0.1,
+      "maintenanceMarginRatio": 0.06,
+      "marginCallGraceTicks": 2
+    },
+    "minCapitalRatio": 0.05,
+    "minLiquidityCoverage": 0.1,
+    "systemicWeight": 0.02,
+    "allowedCommandGroups": [
+      "MARKET",
+      "SANDBOX"
+    ]
+  },
+  {
+    "id": "JPM_SYNDICATE",
+    "name": "J.P. Morgan & Bankers Pool",
+    "roleType": "SYNDICATE",
+    "playable": true,
+    "playableDescription": "华尔街核心财团（$600M 流动资本），可组织护盘、向危难银行注资，或操控 Call Money 流动性。",
+    "initialCash": 250000000,
+    "illiquidAssets": 650000000,
+    "demandDeposits": 420000000,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 180000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "X_STEEL",
+        "quantity": 450000,
+        "accountingBook": "MTM"
+      },
+      {
+        "instrumentId": "UST_LONG_29",
+        "quantity": 1200000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [],
+    "marginPolicy": {
+      "initialMarginRatio": 0.15,
+      "maintenanceMarginRatio": 0.08,
+      "marginCallGraceTicks": 3
+    },
+    "minCapitalRatio": 0.06,
+    "minLiquidityCoverage": 0.2,
+    "systemicWeight": 0.9,
+    "allowedCommandGroups": [
+      "MARKET",
+      "INSTITUTION",
+      "SANDBOX"
+    ]
+  },
+  {
+    "id": "NATIONAL_CITY_BANK",
+    "name": "National City Bank (Charles Mitchell)",
+    "roleType": "COMMERCIAL_BANK",
+    "playable": true,
+    "playableDescription": "1929 年全美激进扩张的商业与证券混合巨头，高额证券承销与 Call Loan 敞口。",
+    "initialCash": 140000000,
+    "illiquidAssets": 1200000000,
+    "demandDeposits": 1050000000,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 120000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "RCA",
+        "quantity": 800000,
+        "accountingBook": "MTM"
+      },
+      {
+        "instrumentId": "RR_BOND_29",
+        "quantity": 900000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "JPM_SYNDICATE",
+        "amount": 95000000,
+        "fundingType": "CALL_MONEY",
+        "maturityDays": 1,
+        "collateralInstrumentId": "RR_BOND_29"
+      }
+    ],
+    "minCapitalRatio": 0.05,
+    "minLiquidityCoverage": 0.15,
+    "systemicWeight": 0.78,
+    "allowedCommandGroups": [
+      "MARKET",
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "BANK_OF_US",
+    "name": "Bank of United States",
+    "roleType": "COMMERCIAL_BANK",
+    "playable": false,
+    "initialCash": 26000000,
+    "illiquidAssets": 277000000,
+    "demandDeposits": 225000000,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 18000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "GSTC",
+        "quantity": 250000,
+        "accountingBook": "MTM"
+      },
+      {
+        "instrumentId": "RR_BOND_29",
+        "quantity": 220000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "NATIONAL_CITY_BANK",
+        "amount": 28000000,
+        "fundingType": "INTERBANK",
+        "maturityDays": 1
+      },
+      {
+        "creditorEntityId": "JPM_SYNDICATE",
+        "amount": 22000000,
+        "fundingType": "CALL_MONEY",
+        "maturityDays": 1
+      }
+    ],
+    "minCapitalRatio": 0.04,
+    "minLiquidityCoverage": 0.14,
+    "systemicWeight": 0.65,
+    "allowedCommandGroups": [
+      "MARKET",
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "REGIONAL_BANKS_CLUSTER",
+    "name": "Midwest & Southern Regional Banks",
+    "roleType": "COMMERCIAL_BANK",
+    "playable": false,
+    "initialCash": 180000000,
+    "illiquidAssets": 1450000000,
+    "demandDeposits": 1350000000,
+    "insuredDepositRatio": 0.0,
+    "longTermDebt": 140000000,
+    "policyReserves": 0,
+    "initialHoldings": [
+      {
+        "instrumentId": "WHEAT_29",
+        "quantity": 12000000,
+        "accountingBook": "MTM"
+      },
+      {
+        "instrumentId": "RR_BOND_29",
+        "quantity": 1100000,
+        "accountingBook": "MTM"
+      }
+    ],
+    "obligations": [
+      {
+        "creditorEntityId": "NATIONAL_CITY_BANK",
+        "amount": 110000000,
+        "fundingType": "INTERBANK",
+        "maturityDays": 7
+      },
+      {
+        "creditorEntityId": "JPM_SYNDICATE",
+        "amount": 90000000,
+        "fundingType": "INTERBANK",
+        "maturityDays": 7
+      }
+    ],
+    "minCapitalRatio": 0.045,
+    "minLiquidityCoverage": 0.14,
+    "systemicWeight": 0.72,
+    "allowedCommandGroups": [
+      "INSTITUTION"
+    ]
+  },
+  {
+    "id": "FED_NY_29",
+    "name": "Federal Reserve Bank of New York & Treasury",
+    "roleType": "CENTRAL_BANK",
+    "playable": true,
+    "playableDescription": "掌控贴现率、最后贷款人窗口、保证金规则与金本位防线，探索能否避免大萧条通缩深渊。",
+    "initialCash": 1200000000,
+    "illiquidAssets": 2500000000,
+    "demandDeposits": 0,
+    "insuredDepositRatio": 1.0,
+    "longTermDebt": 0,
+    "policyReserves": 4100000000,
+    "initialHoldings": [
+      {
+        "instrumentId": "UST_LONG_29",
+        "quantity": 3000000,
+        "accountingBook": "HTM"
+      },
+      {
+        "instrumentId": "GOLD_29",
+        "quantity": 180000000,
+        "accountingBook": "HTM"
+      }
+    ],
+    "obligations": [],
+    "minCapitalRatio": 0.0,
+    "minLiquidityCoverage": 0.0,
+    "systemicWeight": 1.0,
+    "allowedCommandGroups": [
+      "POLICY",
+      "INSTITUTION",
+      "SANDBOX"
+    ]
+  }
+]

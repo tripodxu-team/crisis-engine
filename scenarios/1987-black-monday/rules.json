@@ -1,0 +1,138 @@
+[
+  {
+    "id": "EVT_87_BLACK_MONDAY",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "黑色星期一：道指单日暴跌 -22.61%（-508 点）",
+    "headline": "BLACK MONDAY: Portfolio Insurance Wave Triggers -22.6% One-Day Market Meltdown (604M Shares)",
+    "summary": "在缺乏盘中熔断机制的情况下，动态对冲程序持续在期货与现货两端同步砸盘，做市商资本近乎耗尽。",
+    "severity": "SYSTEMIC",
+    "triggerDate": "1987-10-19",
+    "predicates": [],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.65
+      },
+      {
+        "type": "SET_TAPE_DELAY",
+        "targetId": "NYSE_CME_1987",
+        "value": 65
+      }
+    ],
+    "choices": [
+      {
+        "id": "CH_GREENSPAN_PUT",
+        "label": "盘前发布联储无限流动性宣言并敦促银行继续向券商放贷",
+        "description": "复刻经典的“格林斯潘看跌期权（Greenspan Put）”，立刻稳住清算体系信心。",
+        "requiredRoleTypes": [
+          "CENTRAL_BANK"
+        ],
+        "effects": [
+          {
+            "type": "SHOCK_PANIC",
+            "value": -0.35
+          },
+          {
+            "type": "ENTITY_LIQUIDITY_INJECTION",
+            "targetId": "NYSE_SPECIALIST_POOL",
+            "value": 2000000000
+          },
+          {
+            "type": "SET_POLICY_RATE",
+            "value": 6.5
+          }
+        ]
+      },
+      {
+        "id": "CH_HANDS_OFF_87",
+        "label": "拒绝表态，任由清算银行抽回保证金贷款",
+        "description": "清算违约链条迅速蔓延，重演 1929 式长期通缩崩盘风险！",
+        "requiredRoleTypes": [
+          "CENTRAL_BANK"
+        ],
+        "effects": [
+          {
+            "type": "SHOCK_PANIC",
+            "value": 0.25
+          },
+          {
+            "type": "ENTITY_DEFAULT",
+            "targetId": "NYSE_SPECIALIST_POOL"
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "flash-crash",
+      "portfolio-insurance"
+    ]
+  },
+  {
+    "id": "EVT_87_GREENSPAN_STATEMENT",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "格林斯潘单句宣言稳住华尔街清算生命线",
+    "headline": "Fed Affirms Readiness to Serve as Source of Liquidity; Corporate Buybacks Surge",
+    "summary": "美联储开盘前发表著名一页纸声明并立即通过公开市场注入流动性，阻止了清算所违约，股市次日强劲反弹。",
+    "severity": "CRITICAL",
+    "triggerDate": "1987-10-20",
+    "predicates": [
+      {
+        "target": "ENTITY_STATUS",
+        "refId": "NYSE_SPECIALIST_POOL",
+        "op": "NEQ",
+        "value": "DEFAULTED"
+      }
+    ],
+    "counterfactualFallbackRuleId": "EVT_87_CLEARING_FREEZE_CF",
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": -0.28
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "fed",
+      "liquidity",
+      "branching"
+    ]
+  },
+  {
+    "id": "EVT_87_CLEARING_FREEZE_CF",
+    "ruleKind": "HISTORICAL_DAG",
+    "title": "【历史分叉】纽交所与期指清算体系休克停摆！",
+    "headline": "COUNTERFACTUAL: Specialist Insolvencies Freeze Clearinghouses; Prolonged Bear Market Begins",
+    "summary": "因缺乏央行流动性兜底，清算危机演化为系统性信用紧缩，股市未能快速企稳。",
+    "severity": "SYSTEMIC",
+    "triggerDate": "1987-10-20",
+    "predicates": [
+      {
+        "target": "ENTITY_STATUS",
+        "refId": "NYSE_SPECIALIST_POOL",
+        "op": "EQ",
+        "value": "DEFAULTED"
+      }
+    ],
+    "once": true,
+    "cooldownDays": 30,
+    "effects": [
+      {
+        "type": "SHOCK_PANIC",
+        "value": 0.3
+      },
+      {
+        "type": "SHOCK_PRICE_PCT",
+        "targetId": "DJIA_87",
+        "value": -0.15
+      }
+    ],
+    "choices": [],
+    "tags": [
+      "counterfactual"
+    ]
+  }
+]

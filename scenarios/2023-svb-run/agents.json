@@ -1,0 +1,40 @@
+[
+  {
+    "id": "VC_SOCIAL_RUN",
+    "name": "VC & Tech Startup Uninsured Depositors",
+    "kind": "DEPOSITOR_COHORT",
+    "targetInstrumentIds": [
+      "SIVB",
+      "FRC",
+      "KRE_REGIONAL"
+    ],
+    "cohortCapital": 170000000000,
+    "params": {
+      "riskAversion": 3.0,
+      "leverageTarget": 1.0,
+      "momentumLookback": 5,
+      "panicSensitivity": 3.0,
+      "runThreshold": 0.28,
+      "rebalanceSpeed": 0.85
+    }
+  },
+  {
+    "id": "REGIONAL_SHORT_FUNDS",
+    "name": "Regional Bank Short Sellers",
+    "kind": "BEAR_RAIDER",
+    "targetInstrumentIds": [
+      "SIVB",
+      "FRC",
+      "KRE_REGIONAL"
+    ],
+    "cohortCapital": 25000000000,
+    "params": {
+      "riskAversion": 0.6,
+      "leverageTarget": 4.0,
+      "momentumLookback": 8,
+      "panicSensitivity": 1.2,
+      "runThreshold": 0.25,
+      "rebalanceSpeed": 0.65
+    }
+  }
+]

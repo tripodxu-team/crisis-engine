@@ -1,0 +1,46 @@
+{
+  "id": "1929-great-depression",
+  "version": "1.0.0",
+  "name": "1929 华尔街大崩盘与大萧条",
+  "subtitle": "Roaring Twenties Margin Mania, Black Tuesday & Banking Deflation Spiral (1928–1933)",
+  "description": "完整模拟 1928 年牛市狂潮、10% 高杠杆 Call Money 融资、1929 黑色星期二纸带滞后、1930–1933 三轮银行挤兑潮、金本位通缩螺旋与 1933 罗斯福银行假日。",
+  "eraTheme": "ART_DECO_1929",
+  "baseCurrency": "USD",
+  "startDate": "1928-01-03",
+  "endDate": "1933-06-30",
+  "benchmarkInstrumentId": "DJIA",
+  "policyRateMacroKey": "POLICY_RATE",
+  "stressSpreadMacroKey": "CREDIT_SPREAD",
+  "volatilityMacroKey": "REALIZED_VOL",
+  "defaultSeed": 19291029,
+  "dataShardFiles": [
+    "data/1928.json",
+    "data/1929.json",
+    "data/1930.json",
+    "data/1931.json",
+    "data/1932.json",
+    "data/1933.json"
+  ],
+  "subScenarios": [
+    {
+      "id": "black-week-1929",
+      "name": "黑色一周 (1929.10.21–11.15)",
+      "description": "在纸带延迟 150 分钟与 10 倍杠杆追保风暴中求生或做空获利。",
+      "startDate": "1929-10-21",
+      "endDate": "1929-11-15",
+      "recommendedRoleId": "PLAYER_TRADER_29",
+      "recommendedMode": "TRADER",
+      "difficulty": "HARD"
+    },
+    {
+      "id": "save-bank-of-us-1930",
+      "name": "拯救美国银行 (1930.11–1931.03)",
+      "description": "扮演摩根财团或纽约联储，决定是否联合救助 Bank of United States 以阻断全国挤兑多米诺。",
+      "startDate": "1930-11-03",
+      "endDate": "1931-03-31",
+      "recommendedRoleId": "FED_NY_29",
+      "recommendedMode": "INTERVENTION",
+      "difficulty": "EXTREME"
+    }
+  ]
+}
